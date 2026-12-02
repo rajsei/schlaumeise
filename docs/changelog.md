@@ -2,6 +2,11 @@
 
 Format: Datum — Änderungen (Wer: Mensch/Agent). Bei jeder Feature-Änderung ergänzen (Pflicht, siehe AGENTS.md).
 
+## 2026-12-02 — Sidebar: Übersichts-Link der App-Anleitung (Agent)
+
+### Behoben
+- Gruppe „Schlaumeise App“ (DE) / „Smartfinch App“ (EN): Der Übersichts-Link zeigte den Seitentitel „Schlaumeise“ bzw. „Smartfinch“, weil der Titel vom Gruppennamen abweicht und der Fallback „Übersicht“/„Overview“ deshalb nicht griff. `guides/smartfinch-app/index.mdx` (DE + EN) setzt jetzt `sidebar.label`.
+
 ## 2026-12-02 — Sidebar: „Smartfinch Pi“ mit Badge „Beta“ und an erster Stelle unter Projekte (Agent)
 
 ### Hinzugefügt
