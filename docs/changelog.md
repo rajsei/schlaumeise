@@ -2,6 +2,14 @@
 
 Format: Datum — Änderungen (Wer: Mensch/Agent). Bei jeder Feature-Änderung ergänzen (Pflicht, siehe AGENTS.md).
 
+## 2026-12-02 — App heißt im Text „Schlaumeise App“ statt „Schlaumeise“ (Agent)
+
+### Geändert
+- `guides/smartfinch-app` (alle acht Seiten) und der Abschnitt zur App in `guides/birdnet-live/index`: Wo die App gemeint ist, steht jetzt „Schlaumeise App“ (DE) bzw. „Smartfinch App“ (EN) statt nur „Schlaumeise“/„Smartfinch“, weil „Schlaumeise“/„Smartfinch“ das ganze Projekt bzw. die Plattform bezeichnet. Betrifft Seitentitel (`index` → „Schlaumeise App“/„Smartfinch App“, `comparison` → „Schlaumeise App oder BirdNET Live?“), Beschreibungen, Überschriften, LinkCard-Titel und Fließtext
+- `index` „Hintergrund“/„Background“: „Die Schlaumeise App ist Teil des Promotionsprojekts Schlaumeise …“ statt „Schlaumeise ist ein Promotionsprojekt …“; die beiden App-Namen heißen jetzt „Schlaumeise App“ und „Smartfinch App“
+- Unverändert: das Wortspiel „Werde selbst zur Schlaumeise“ und Texte über das Projekt (Startseite, `home/*.mdx`, i18n)
+- Durch die neuen Überschriften ändern sich die Sprungmarken der betroffenen Abschnitte (z. B. `#schlaumeise-app-oder-birdnet-live`); interne Links darauf gab es keine
+
 ## 2026-12-02 — Sidebar: Übersichts-Link der App-Anleitung (Agent)
 
 ### Behoben
