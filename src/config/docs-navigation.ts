@@ -8,7 +8,7 @@ export type TopicIconName = "open-book" | "information" | "books" | "memo" | "ar
    Frontmatter `sidebar.badge` an einer Seite). Beschriftung kommt aus dem
    i18n-Dictionary (`navBadge.<variante>`), Optik aus NavBadge.astro.
    Neue Variante: hier ergaenzen + Key in allen Locales + Klasse in NavBadge. */
-export const navBadgeVariants = ["new", "soon", "archive"] as const;
+export const navBadgeVariants = ["new", "beta", "soon", "archive"] as const;
 
 export type NavBadgeVariant = (typeof navBadgeVariants)[number];
 
@@ -117,21 +117,21 @@ export const navigation: NavigationConfig = {
       },
       icon: "memo",
       items: [{
+        label: "Smartfinch Pi",
+        translations: {
+          de: "Smartfinch Pi",
+        },
+        expanded: true,
+        badge: "beta",
+        items: [{ autogenerate: { directory: "projects/project02" } }],
+      },
+      {
         label: "The Listening Birdhouse",
         translations: {
           de: "Das lauschende Vogelhaus",
         },
         expanded: true,
         items: [{ autogenerate: { directory: "projects/project01" } }],
-      },
-      {
-        label: "Smartfinch Pi",
-        translations: {
-          de: "Smartfinch Pi",
-        },
-        expanded: true,
-        badge: "soon",
-        items: [{ autogenerate: { directory: "projects/project02" } }],
       }],
     },
     {

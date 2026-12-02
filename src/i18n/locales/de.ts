@@ -35,6 +35,7 @@ export const de = {
   },
   navBadge: {
     new: "Neu",
+    beta: "Beta",
     soon: "Bald",
     archive: "Archiv",
   },

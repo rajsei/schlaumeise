@@ -2,6 +2,16 @@
 
 Format: Datum — Änderungen (Wer: Mensch/Agent). Bei jeder Feature-Änderung ergänzen (Pflicht, siehe AGENTS.md).
 
+## 2026-12-02 — Sidebar: „Smartfinch Pi“ mit Badge „Beta“ und an erster Stelle unter Projekte (Agent)
+
+### Hinzugefügt
+- Neue Badge-Variante `beta` („Beta“ / „Beta“, `badge-warning`) für Inhalte, die man schon nutzen kann, die aber noch nicht fertig entwickelt sind: `navBadgeVariants` in `docs-navigation.ts`, `navBadge.beta` in `de.ts`/`en.ts`, Klasse in `NavBadge.astro`
+
+### Geändert
+- Gruppe „Smartfinch Pi“: Badge „Bald“ → „Beta“, weil es inzwischen Vorabversionen zum Herunterladen gibt, aber noch keine stabile Version
+- Reihenfolge unter „Projekte“: „Smartfinch Pi“ steht jetzt vor „Das lauschende Vogelhaus“. Die Blätter-Links sind nicht betroffen (beide Startseiten haben `prev: false`, beide letzten Seiten `next: false`)
+- `content-handbook.md` und `features.md`: Variante „Beta“ und neue Reihenfolge dokumentiert
+
 ## 2026-12-02 — Projekt „Smartfinch Pi“ auf den aktuellen Stand gebracht (Agent)
 
 ### Geändert
