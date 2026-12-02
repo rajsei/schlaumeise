@@ -12,19 +12,30 @@ sidebar:
 - Einen **Raspberry Pi**
   - **Raspberry Pi 5** ca. 55–140 € oder **Raspberry Pi 4B** ca. 40–80 € – empfehlenswert, wenn viele Personen gleichzeitig die Weboberfläche öffnen
   - **Raspberry Pi 3B/3B+** ca. 40 €
-  - **Raspberry Pi Zero 2 W** ca. 20 € – das kleinste unterstützte Modell. Gut geeignet für eine Station, die allein draußen läuft und nur ab und zu abgerufen wird.
+  - **Raspberry Pi Zero 2 W** ca. 20 € – das kleinste unterstützte Modell. Es reicht, wenn nur wenige Geräte gleichzeitig zugreifen, zum Beispiel bei einer Station, die allein draußen läuft und nur ab und zu abgerufen wird.
   - Nicht geeignet sind der Raspberry Pi 1, der Pi Zero und der Pi Zero W. Ihr Prozessor ist für Smartfinch zu alt.
-- Eine **microSD-Karte** mit mindestens 16 GB
-  - Auf der Karte liegen das System, die Erkennungen und die Tonaufnahmen. Je größer die Karte, desto mehr Aufnahmen bleiben erhalten. Wird der Platz knapp, löscht Smartfinch die ältesten Aufnahmen von selbst; die Erkennungen bleiben.
+- Eine **microSD-Karte** mit mindestens 16 GB von einem bekannten Hersteller (Kennzeichnung A1 oder A2)
+  - Auf der Karte liegen das System, die Erkennungen und die Tonaufnahmen. Aufnahmen bewahrt Smartfinch normalerweise 14 Tage auf. Wird der Platz vorher knapp, löscht Smartfinch die ältesten Aufnahmen von selbst; die Erkennungen bleiben.
   - Für den Raspberry Pi Zero 2 W und den Pi 3 lohnt sich eine schnelle, hochwertige Karte, weil diese Modelle wegen ihres kleinen Arbeitsspeichers einen Teil der Karte als Arbeitsspeicher nutzen.
 - evtl. einen **Adapter oder Kartenleser**, um die microSD-Karte an deinen Computer anzuschließen
-- Ein **Netzteil**, das zu deinem Raspberry Pi passt
-- Ein **USB-Mikrofon** oder eine **USB-Soundkarte mit Mikrofon**
-- Für den Raspberry Pi Zero 2 W zusätzlich einen **microUSB-OTG-Adapter**, um das USB-Mikrofon anzuschließen
+- Ein **Netzteil**, das zu deinem Raspberry Pi passt, am besten das offizielle Raspberry-Pi-Netzteil mit kurzem Kabel
+  - Pi Zero 2 W und Pi 3: 5 V, 2,5 A (Micro-USB)
+  - Pi 4: 5 V, 3 A (USB-C)
+  - Pi 5: das offizielle 27-W-Netzteil (5 V, 5 A, USB-C)
+- Ein **USB-Mikrofon** oder eine **USB-Soundkarte mit Mikrofon**, das ohne Treiber funktioniert (USB Audio Class)
+  - Schließe nur ein Mikrofon an. Die Station wählt es automatisch; zwischen mehreren Mikrofonen kannst du nicht wählen.
+- Für den Raspberry Pi Zero 2 W zusätzlich einen **Micro-USB-OTG-Adapter** auf USB-A, um das USB-Mikrofon anzuschließen
 - Einen **Computer** mit Internetzugang, um das Image herunterzuladen und auf die SD-Karte zu schreiben
 - Ein **Handy, Tablet oder Laptop mit WLAN**, um die Station einzurichten und die Ergebnisse anzusehen
-- Optional: ein **Gehäuse** oder einen geschützten Platz, wenn die Station draußen stehen soll (siehe [Station aufstellen](../assembly/))
+- Optional: ein wetterfestes, belüftetes und abschließbares **Gehäuse**, wenn die Station draußen stehen soll (siehe [Station aufstellen](../assembly/))
 
 </Checklist>
 
 Bildschirm, Tastatur und Maus brauchst du nicht. Die Station wird vollständig über den Browser eingerichtet.
+Bestimmte Mikrofonmodelle wurden bisher nicht getestet und empfohlen.
+
+## Warum das Netzteil wichtig ist
+
+Ein schwaches Netzteil oder ein langes, dünnes Kabel führt zu Unterspannung.
+Der Pi stürzt dann ab und zu ab, und die SD-Karte kann beschädigt werden. Handy-Ladegeräte liefern oft zu wenig Strom.
+Die Station bemerkt Unterspannung und meldet sie in der Weboberfläche unter `Einstellungen` → `Gerät` → `Meldungen`.

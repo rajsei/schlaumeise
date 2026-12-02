@@ -78,6 +78,31 @@ In the end you'll have a working BirdNET-Pi station with:
 - a web interface where you can view your observations,
 - an optional hotspot, in case the station will be placed outside your Wi-Fi range.
 
+## BirdNET-Pi or Smartfinch Pi?
+
+Besides this project, there is the project [Smartfinch Pi](../project02/).
+Both detect birds with BirdNET directly on the Raspberry Pi, store recordings with a spectrogram, filter species by location and season and show the results in the browser.
+They differ mainly in how you set them up and what they are made for:
+
+| | BirdNET-Pi | Smartfinch Pi |
+| --- | --- | --- |
+| Installation | Write Raspberry Pi OS Lite (64-bit) to the SD card, then install BirdNET-Pi from the console | Write a ready-made SD image to the card, or install with a command instead |
+| Setup | In the console and in the settings of the web interface | Setup wizard in the browser, no console needed |
+| Raspberry Pi Zero 2 W | Runs after a few changes in the console; not all features run reliably | Made for it; the installation makes the necessary changes itself |
+| Without Wi-Fi nearby | Only with a hotspot you set up yourself | Own hotspot that starts by itself |
+| Language | Interface in English, species names in many languages | Interface and species names in English and German, more languages to come |
+| Internet and data | Detects birds without internet. If you like, it uploads detections to BirdWeather (an online platform for bird stations) or sends notifications, for example to your phone | Detections and recordings stay on the station. It only needs internet for updates |
+| Protecting the settings | One password for settings and tools; none is set at first | Password with protection levels, for example `View only` |
+| For groups | – | Presets (for example a view for a projector), QR codes for connecting, weather entries |
+| For advanced users | Live audio and live spectrogram, web terminal, file manager, database access | Little: system status, microphone level test, error log |
+| Backing up data | Backup and restore in the web interface | No export yet |
+| Status | In use for years, large community | Pre-release, still in development |
+
+### Which one suits you?
+
+- **BirdNET-Pi** if you like working with the console, want many features or want to share your detections on BirdWeather. It is well tried, and a large community helps with questions.
+- **Smartfinch Pi** if you want to set up the station without a console, run it without Wi-Fi or internet, or use it with a group, for example at a school or club. Keep in mind that it is still a pre-release (see [Smartfinch Pi project status](../project02/#project-status)).
+
 ## Steps
 <LinkCard
   title="Required components"

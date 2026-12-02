@@ -1,86 +1,149 @@
 ---
 title: The web interface at a glance
-description: What you will find on the Overview, Detections, Statistics and Settings pages of Smartfinch Pi.
+description: What you will find on the Overview, Detections, Species, Statistics and Settings pages of Smartfinch Pi.
 sidebar:
   order: 7
 ---
 
-You open the web interface in the browser at `http://<device-name>.local:8080`, or in hotspot mode at `http://10.42.0.1:8080`.
-The menu leads to four pages: `Overview`, `Detections`, `Statistics` and `Settings`.
-A preset can limit which of them are visible (see [below](#presets)).
+You open the web interface in the browser at `http://<device-name>.local`, or in hotspot mode at `http://10.42.0.1`.
+Every device that opens this address sees the same detections. There are no user accounts.
+
+The menu takes you to five pages: `Overview`, `Detections`, `Species`, `Statistics` and `Settings`.
+Which of them are visible can be restricted with a preset (see [below](#presets)).
+
+At the top, the station shows whether bird detection is running: `BirdNET active`, `Analysis paused`, `BirdNET starting …` or `BirdNET error`.
+If a settings password is set, it also shows `Sign in` or `Sign out`.
 
 ## Overview
 
-The start page shows what the station has heard today:
+The start page shows what the station heard today, for example:
 
-- today's number of detections and species, when a bird was last detected and which species were most frequent,
-- the latest detections,
-- a notice when something needs to be done, for example when bird detection is paused (`Start now`) or no microphone was found,
-- the weather of the day, which you can also enter here. Weather can be switched off in the settings.
+- `Today in numbers`: today's detections and species and when a bird was last detected,
+- `Activity today` and `Through the day`,
+- `Latest detections`,
+- `Weather today`, which you can also enter here. Weather can be switched off in the settings.
+
+If something needs to be done, a notice appears, for example when bird detection is paused (`Start now`) or no microphone was found.
+`Customize` changes the order and choice of the building blocks and the page Smartfinch opens with. This only applies to the device on which you set it.
 
 ## Detections
 
-Each detection appears as a card with:
+Each detection shows:
 
 - the name of the species and its scientific name,
-- how confident BirdNET is: `Very likely` from 90 %, `Likely` from 75 %, below that `Possible`,
+- how confident BirdNET is about the species (see below),
 - the time,
-- the audio recording to `Listen` to and a spectrogram that shows the pitch over time,
-- a link `More about this species ↗`,
-- more information under `Details`, where you can also delete the detection or just its recording.
+- the audio recording to play and a spectrogram. It shows the recording as a picture: time from left to right, pitch from bottom to top. Each recording is 3 seconds long.
 
-The `All detections` page lists every detection so far, newest first.
+Tap a detection to expand more details, for example the link `More about this species ↗` and the trash button.
+The trash button offers `Delete recording only`, `Delete detection` and `Block …` (see [Species lists](#species-lists)).
 
-Even a confident detection can be wrong. Listen to the recording if a species seems unusual to you.
+The `Detections` page lists all detections so far, newest first.
+You can filter them by time span, species, confidence and recording, and change the order.
+
+### How sure is BirdNET?
+
+For every 3-second piece of the recording, BirdNET computes a confidence between 0 and 100 % per species.
+It says how well the sound matches what BirdNET has learned about this species. It is not the probability that the detection is correct: even a squeaking door can get a high value for an owl.
+
+| Label | Confidence |
+| --- | --- |
+| `Very likely` | 90 % and more |
+| `Likely` | 75 % to below 90 % |
+| `Possible` | below 75 % |
+
+Only detections at or above the `Minimum confidence` are stored; the default is 70 %.
+Listen to the recording and look at the spectrogram before you count a detection, especially for rare species and for `Possible`.
+
+## Species
+
+The `Species` page shows every bird species the station has heard, with its count in the chosen time span and when it was last heard.
+Tap a species to open its own page: names, number of detections, when it was first and last heard, at what time of day it was active in the last 30 days, the best recordings and the latest detections.
 
 ## Statistics
 
-The statistics show detections over a longer period:
+Statistics show the detections over a longer period, in three sections:
 
-- **Over time:** detections and species per day, week, month or year as bars and a table.
-- **Activity by time of day:** for each species, a small curve over 24 hours with sunrise and sunset. This shows which species sing early in the morning and which in the evening.
-- **Day heatmap:** one row per species and one column per hour for a chosen day.
-- **Species:** all detected species with their counts. Tapping a species shows its detections.
+- **Day overview:** one row per species and one column per hour for a selected day, with daylight and weather. Below it, you see which species sang first that day (“Who sings first?”).
+- **Calendar:** one square per day. The color shows how many detections or species there were that day. Tap a day to open it.
+- **Trend:** detections and species per day, week, month or year as bars and a table.
 
-If you have entered weather, you can filter the statistics by weather, for example to show only sunny days.
+If you have entered weather, you can narrow down the overview, detections, species and statistics with `Filter by weather`, for example to sunny days only.
 
 ## Settings
 
-The settings are divided into five sections:
+The settings are divided into six sections:
 
 | Section | What you will find there |
 | --- | --- |
 | `General` | Appearance (light/dark), language and formats, preset, weather, location, time & date |
-| `Device` | System status (e.g. temperature), microphone level test, stored recordings, identify device, restart & shut down |
-| `Network` | Name & address of the station, Wi-Fi networks, emergency hotspot |
-| `Security` | Password for the settings |
-| `Analysis` | Start or pause bird detection, detected animal groups, fine-tuning, error log |
+| `Device` | System status (e.g. temperature and microphone), notices, microphone level test, storing recordings, identify device, software update, restart & shut down |
+| `Network` | Name & address of the station, Wi-Fi networks, emergency hotspot, QR codes for connecting |
+| `Security` | Settings password and protection level |
+| `Analysis` | Start or pause bird detection, detected animal groups, species lists, fine-tuning, species filter by place and season, error log |
+| `Feedback` | Report a problem or idea as an issue on GitHub, copy a technical report |
+
+The language applies to everyone who uses this station. Light or dark only applies to the device on which you choose it.
 
 ### Protecting the settings with a password
 
-Without a password, anyone who can open the web interface can also change the settings.
-Under `Security`, use `Enable protection` to set a password with at least eight characters.
-From then on, the station asks for the password for every change. Overview, detections and statistics stay visible to everyone.
+Without a password, anyone who can open the web interface can also change the settings, even the Wi-Fi, the name and the protection.
+Under `Security`, set a password with at least eight characters with `Enable protection`.
+You stay signed in on the device on which you set it; other devices need the password from then on.
 
-Remember the password well. Without it, the settings can no longer be changed.
+The `Protection level` decides what is possible without signing in:
+
+| Protection level | Possible without signing in |
+| --- | --- |
+| `View only` | Nothing can be changed or deleted. For stations that many or unknown people can reach. |
+| `Standard` | Enter the weather and check the device (system status, microphone test). This is the default. |
+| `Research` | Also try out the analysis (start and pause, animal groups, fine-tuning, species lists) and delete detections. |
+| `Custom` | Set each of these areas separately. |
+
+Network, security, language, preset, location, time, storage, update and restart are always protected by the password.
+Viewing detections, playing recordings and switching between light and dark always stay open to everyone.
+
+A sign-in only applies to the device it was made on. It ends after 30 minutes without activity, at the latest after 12 hours.
+The connection to the station isn't encrypted, so use a password that you don't use anywhere else.
+Forgot the password? See [Troubleshooting](../troubleshooting/#forgotten-password).
 
 ### Presets
 
-A preset determines which pages and functions are visible. You choose it under `General` → `Preset`:
+A preset decides which pages and features are visible. You choose it under `General` → `Preset (project configuration)` → `Apply preset`:
 
-- **Schoolyard birds (full):** all pages, with a link to information about each species. This is the default.
-- **Research yourself:** as above, but without the link to species information, so people look things up themselves.
-- **Display only / projector:** only the overview in large type, without menu or buttons.
+- **Full view:** all pages, with a `More about this species` link (Wikipedia). This is the default.
+- **Research yourself:** like above, but without a link to species information, so people look things up themselves. Species names stay visible.
+- **Display only / projector:** only the overview in large type, without menu or buttons. For a projector or a screen in the hallway.
 
-The settings stay reachable with every preset if you open the address directly: `http://<device-name>.local:8080/#/settings`.
-A preset is not a protection. That's what the password is for.
+With `Display only / projector`, the menu is gone. The gear icon at the top right opens the settings; there, the house icon in the same place leads back to the overview.
+The address with `/#/settings` at the end works as well, for example `http://garden-station.local/#/settings`.
+A preset is not a protection; it only hides things. To prevent changes, set a password.
+
+### Species lists
+
+Under `Analysis` → `Species lists`, you decide which species the station stores:
+
+- **All species except blocked ones** (default): good for observing and research; rare visitors are recorded too.
+- **Only species on the list:** for a fixed selection, for example the garden birds of a project. Fewer false detections, but species that aren't on the list are missing even if they were there.
+
+If the same sound is detected wrongly again and again, for example a squeaking door as a tawny owl, block the species: tap the trash button on the detection and choose `Block …`.
+New detections of a blocked species aren't stored. Detections already stored are hidden, not deleted. You can unblock it under `Analysis` → `Species lists`.
+Lists can be imported and exported as a text file (one species per line).
+
+Besides birds, BirdNET knows a few mammals, insects and amphibians, nearly all from North America. In Europe they are mostly false alarms, so they are switched off by default (`Analysis` → `Detected animal groups`).
+Human voices and noises are never stored.
+
+### Recordings and storage
+
+Under `Device` → `Storing recordings`, you decide how long recordings are kept. The default is 14 days.
+When space on the SD card runs low, the station deletes the oldest recordings first; the detection itself stays in the list.
 
 ### Time without internet
 
-The Raspberry Pi has no built-in clock. Without internet, the station takes the time from your phone or laptop during setup.
-If the time is wrong later, for example after being without power for a while, tap `Set time from this device` under `General` → `Time & date`.
+The Raspberry Pi has no clock of its own. Without internet, the station takes the time from your phone or laptop during setup.
+If the time is wrong later, for example after a long time without power, tap `Set time from this device` under `General` → `Time & date`.
 
 ## As an app on the home screen
 
-You can add the web interface to your home screen from your browser menu. It then opens like an app.
+You can add the web interface to your home screen from your browser's menu. It then opens like an app.
 This only works while your device is on the same network as the station; without a connection to the station, the app shows nothing.

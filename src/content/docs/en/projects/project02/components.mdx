@@ -12,19 +12,30 @@ sidebar:
 - A **Raspberry Pi**
   - **Raspberry Pi 5** approx. $50–140 or **Raspberry Pi 4B** approx. $40–80 – recommended if many people open the web interface at the same time
   - **Raspberry Pi 3B/3B+** approx. $40
-  - **Raspberry Pi Zero 2 W** approx. $20 – the smallest supported model. A good fit for a station that runs on its own outdoors and is only checked now and then.
+  - **Raspberry Pi Zero 2 W** approx. $20 – the smallest supported model. It is enough when only a few devices connect at the same time, for example for a station that runs on its own outdoors and is only checked now and then.
   - The Raspberry Pi 1, Pi Zero and Pi Zero W are not suitable. Their processor is too old for Smartfinch.
-- A **microSD card** with at least 16 GB
-  - The card holds the system, the detections and the audio recordings. The larger the card, the more recordings are kept. When space runs low, Smartfinch deletes the oldest recordings by itself; the detections stay.
-  - For the Raspberry Pi Zero 2 W and the Pi 3, a fast, high-quality card pays off, because these models use part of the card as extra memory.
+- A **microSD card** with at least 16 GB from a well-known brand (rated A1 or A2)
+  - The card holds the system, the detections and the audio recordings. Smartfinch normally keeps recordings for 14 days. If space runs low before that, Smartfinch deletes the oldest recordings by itself; the detections stay.
+  - For the Raspberry Pi Zero 2 W and the Pi 3, a fast, high-quality card is worth it, because these models use part of the card as working memory due to their small RAM.
 - possibly an **adapter or card reader** to connect the microSD card to your computer
-- A **power supply** that fits your Raspberry Pi
-- A **USB microphone** or a **USB sound card with a microphone**
-- For the Raspberry Pi Zero 2 W, also a **micro-USB OTG adapter** to connect the USB microphone
+- A **power supply** that fits your Raspberry Pi, preferably the official Raspberry Pi power supply with a short cable
+  - Pi Zero 2 W and Pi 3: 5 V, 2.5 A (micro-USB)
+  - Pi 4: 5 V, 3 A (USB-C)
+  - Pi 5: the official 27 W power supply (5 V, 5 A, USB-C)
+- A **USB microphone** or a **USB sound card with a microphone** that works without a driver (USB Audio Class)
+  - Connect only one microphone. The station picks it automatically; you can't choose between several microphones.
+- For the Raspberry Pi Zero 2 W, also a **micro-USB OTG adapter** to USB-A to connect the USB microphone
 - A **computer** with internet access to download the image and write it to the SD card
 - A **phone, tablet or laptop with Wi-Fi** to set up the station and view the results
-- Optional: an **enclosure** or a sheltered spot if the station will stand outdoors (see [Placing the station](../assembly/))
+- Optional: a weatherproof, ventilated and lockable **enclosure** if the station is going to be outdoors (see [Placing the station](../assembly/))
 
 </Checklist>
 
-You don't need a screen, keyboard or mouse. The station is set up entirely in the browser.
+You don't need a monitor, keyboard or mouse. The station is set up entirely through the browser.
+No specific microphone models have been tested and recommended yet.
+
+## Why the power supply matters
+
+A weak power supply or a long, thin cable causes under-voltage.
+The Pi then crashes now and then, and the SD card can be damaged. Phone chargers often deliver too little current.
+The station notices under-voltage and reports it in the web interface under `Settings` → `Device` → `Notices`.

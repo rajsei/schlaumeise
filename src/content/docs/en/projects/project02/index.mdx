@@ -39,7 +39,7 @@ In the end, you will have a bird station with:
 
 - a Raspberry Pi with a USB microphone that records bird songs,
 - BirdNET, which identifies the species directly on the device,
-- a web interface with the latest detections, audio recordings, spectrograms and statistics,
+- a web interface with the latest detections, audio recordings, spectrograms, a page for every species and statistics,
 - a species filter that only keeps birds expected at your location in the current season,
 - its own Wi-Fi hotspot, so you can reach the station even when there is no Wi-Fi nearby.
 
@@ -48,7 +48,7 @@ In the end, you will have a bird station with:
 <LinkCard
   title="Required components"
   href="./components/"
-  description="Which Raspberry Pi, which SD card and which accessories you need."
+  description="Which Raspberry Pi, which SD card, which power supply and which microphone you need."
 />
 <br />
 <LinkCard
@@ -78,7 +78,13 @@ In the end, you will have a bird station with:
 <LinkCard
   title="The web interface at a glance"
   href="./web-interface/"
-  description="What you will find on the Overview, Detections, Statistics and Settings pages."
+  description="What you will find on the Overview, Detections, Species, Statistics and Settings pages."
+/>
+<br />
+<LinkCard
+  title="Updating Smartfinch"
+  href="./updating/"
+  description="Install new versions through the settings or with the install command."
 />
 <br />
 <LinkCard
@@ -89,27 +95,57 @@ In the end, you will have a bird station with:
 
 ## Smartfinch Pi or BirdNET-Pi?
 
-Both run BirdNET on a Raspberry Pi.
-The project [The Listening Birdhouse](../project01/) is based on BirdNET-Pi, a community project that you install and set up from the console.
-Smartfinch Pi is designed to be set up without a console: a ready-made SD image, a setup wizard in the browser and a hotspot that starts by itself when no known Wi-Fi is in range.
-The interface is available in English and German.
+The project [The Listening Birdhouse](../project01/) is based on BirdNET-Pi, an open-source community project.
+Both detect birds with BirdNET directly on the Raspberry Pi, store recordings with a spectrogram, filter species by location and season and show the results in the browser.
+They differ mainly in how you set them up and what they are made for:
+
+| | BirdNET-Pi | Smartfinch Pi |
+| --- | --- | --- |
+| Installation | Write Raspberry Pi OS Lite (64-bit) to the SD card, then install BirdNET-Pi from the console | Write a ready-made SD image to the card, or install with a command instead |
+| Setup | In the console and in the settings of the web interface | Setup wizard in the browser, no console needed |
+| Raspberry Pi Zero 2 W | Runs after a few changes in the console; not all features run reliably | Made for it; the installation makes the necessary changes itself |
+| Without Wi-Fi nearby | Only with a hotspot you set up yourself | Own hotspot that starts by itself |
+| Language | Interface in English, species names in many languages | Interface and species names in English and German, more languages to come |
+| Internet and data | Detects birds without internet. If you like, it uploads detections to BirdWeather (an online platform for bird stations) or sends notifications, for example to your phone | Detections and recordings stay on the station. It only needs internet for updates |
+| Protecting the settings | One password for settings and tools; none is set at first | Password with protection levels, for example `View only` |
+| For groups | – | Presets (for example a view for a projector), QR codes for connecting, weather entries |
+| For advanced users | Live audio and live spectrogram, web terminal, file manager, database access | Little: system status, microphone level test, error log |
+| Backing up data | Backup and restore in the web interface | No export yet |
+| Status | In use for years, large community | Pre-release, still in development |
+
+### Which one suits you?
+
+- **BirdNET-Pi** if you like working with the console, want many features or want to share your detections on BirdWeather. It is well tried, and a large community helps with questions.
+- **Smartfinch Pi** if you want to set up the station without a console, run it without Wi-Fi or internet, or use it with a group, for example at a school or club. Keep in mind that it is still a pre-release (see [Project status](#project-status)).
+
+## Project status
+
+Smartfinch Pi is still in development. Read these points before you use the station with a group:
+
+- **Pre-release:** So far there are only pre-releases (release candidates), no stable version yet. Expect bugs. A later version may require a new installation.
+- **Not yet checked on real devices:** whether the SD image starts its hotspot on every Pi model, whether every phone opens the setup wizard by itself, the update through the settings and resetting a forgotten password.
+- **No export yet:** You can view, filter and listen to detections on the station, but not download them as a file. If the SD card is rewritten, they are gone.
+- **No encrypted connection:** The web interface uses `http://`, not `https://`. Use a password for the station that you don't use anywhere else.
+- **BirdNET can be wrong:** A detection is a well-founded guess, not proof. Listen to the recording before you rely on a rare species.
 
 ## Data and license
 
-Recordings and detections stay on the Pi. There is no user account and no cloud service.
+Recordings and detections stay on the Pi. There is no user account, no cloud service and no tracking.
+If BirdNET detects a human voice in a recording, the station doesn't keep that recording.
+BirdNET doesn't always detect quiet or distant voices, though. So don't place the microphone where people often talk.
 
-The Smartfinch Pi source code is licensed under the Apache License 2.0.
+The Smartfinch Pi source code is licensed under the MIT License.
 The BirdNET model the station uses to recognize bird songs is licensed under CC BY-NC-SA 4.0 and must not be used commercially.
 Commercial operation of Smartfinch Pi is therefore not allowed either.
 
 <LinkCard
   title="Smartfinch Pi on GitHub"
   description="Source code, downloadable releases and technical documentation."
-  href="https://github.com/rajsei/smartfinch-pi"
+  href="https://github.com/birdnet-team/smartfinch-pi"
   isExternal
 />
 
 ## Prior knowledge
 
 You should be able to download a file, install a program and connect your phone or laptop to a Wi-Fi network.
-You only need the <Term id="console">console</Term> for the alternative installation with a command.
+You only need the <Term id="console">console</Term> for the alternative installation with a command and for some updates.

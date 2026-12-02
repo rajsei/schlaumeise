@@ -2,6 +2,32 @@
 
 Format: Datum — Änderungen (Wer: Mensch/Agent). Bei jeder Feature-Änderung ergänzen (Pflicht, siehe AGENTS.md).
 
+## 2026-12-02 — Projekt „Smartfinch Pi“ auf den aktuellen Stand gebracht (Agent)
+
+### Geändert
+- `projects/project02` (DE + EN) mit dem Smartfinch-Pi-Repository abgeglichen (Nutzer-Guide `documentation/guide/`, Changelog bis 2026-12-02, UI-Texte aus `de.json`/`en.json`, Code):
+  - Repository `rajsei/smartfinch-pi` → `birdnet-team/smartfinch-pi` (GitHub-Link, Download-Seite, Installationsbefehl); Lizenz des Programmcodes Apache 2.0 → MIT
+  - Adressen ohne `:8080` (`http://<name>.local`, `http://10.42.0.1`); die Station läuft jetzt auf Port 80, alte Adressen mit `:8080` funktionieren weiter (Hinweis in der Fehlerbehebung)
+  - Download-Seite statt `releases/latest`, solange es nur Vorabversionen gibt; Installationsbefehl mit Versionsbeispiel `v0.1.0-rc4`
+  - `index`: neuer Abschnitt „Projektstand“ (Vorabversion, auf Hardware ungeprüfte Funktionen, kein Export, kein HTTPS, BirdNET irrt sich), menschliche Stimmen, neue Karte „Smartfinch aktualisieren“
+  - `components`: SD-Karte A1/A2 und 14 Tage Aufbewahrung, Netzteilwerte je Modell, USB Audio Class und nur ein Mikrofon, Abschnitt „Warum das Netzteil wichtig ist“
+  - `sd-setup`: Zeitzone im Imager (in Smartfinch später nicht änderbar), SSH-Empfehlung wegen Updates, die die Einstellungen nicht installieren
+  - `install-script`: 32 Bit nur mit Bookworm, auf 32-Bit-Trixie bricht der Befehl ab; Update-Teil verweist auf die neue Seite
+  - `first-setup`: Anmeldefenster öffnet sich meist von selbst (Captive Portal), Hinweis „Mit dem Hotspot verbunden“, Passwort wiederholen, wann der WLAN-Schritt übersprungen werden sollte, gespeichertes WLAN nicht entfernbar, empfohlene nächste Schritte inkl. QR-Codes
+  - `assembly`: Mikrofon nicht dort, wo Menschen reden; Gehäuse abschließen; mehrere Stationen; Statusanzeige `BirdNET aktiv`
+  - `web-interface`: neue Seite „Arten“, Statistik mit Tagesübersicht/Kalender/Verlauf, Statusanzeige, „Anpassen“, Mülleimer-Dialog, Sicherheitsanzeige von BirdNET erklärt, sechs Einstellungsbereiche (inkl. Feedback), Schutzstufen, Preset-Namen „Vollansicht“ und Zahnrad im Beamer-Preset, Artenlisten, Aufnahmen und Speicher
+  - `troubleshooting`: `.local` und Android, IP-Adresse finden, Router-Problem, Client-Isolation im gemeinsamen WLAN, viele Fehlerkennungen, Unterspannung, Passwort-Reset über die Datei `smartfinch-reset`, Station komplett löschen, Problem melden
+- `docs/features.md`: Eintrag „Projektseiten“ ergänzt
+
+### Hinzugefügt
+- Neue Seite `projects/project02/updating` „Smartfinch aktualisieren“ (DE + EN): Update über die Einstellungen, Meldungen, wann der Installationsbefehl nötig ist, Stationen aus dem SD-Image ohne SSH. `troubleshooting` rückt in der Sidebar auf Position 9
+- Vergleich „BirdNET-Pi oder Smartfinch Pi?“ auf beiden Projektstartseiten (`project01/index` neu, `project02/index` ersetzt den bisherigen Kurzabsatz; DE + EN): Tabelle mit elf Punkten (Installation, Einrichtung, Pi Zero 2 W, Hotspot, Sprache, Internet und Daten, Schutz der Einstellungen, Gruppen, Werkzeuge, Datensicherung, Stand) und „Was passt zu dir?“. BirdNET-Pi-Angaben aus dem README von `Nachtzuster/BirdNET-Pi` (Stand 2026-12-02) und den bestehenden `project01`-Seiten
+
+### Bekannte Einschränkungen
+- GitHub antwortet für `birdnet-team/smartfinch-pi` am 2026-12-02 mit 404 (Repository nicht öffentlich oder ohne Release). Download-Links und Installationsbefehl funktionieren erst, wenn das Repository öffentlich ist und ein Release hat; `releases/latest` erst mit einer stabilen Version
+- Weiterhin keine Screenshots der Smartfinch-Weboberfläche und keine Fotos eines Smartfinch-Aufbaus
+- Das BirdNET-Pi-README empfiehlt inzwischen Raspberry Pi OS Trixie; `project01/sd-setup` nennt noch „Legacy, 64-bit Lite“ (Bookworm). Nicht geändert, weil der Installationsweg von `project01` nicht neu geprüft wurde
+
 ## 2026-11-04 — Sidebar: Abstand zwischen Gruppen (Agent)
 
 ### Behoben

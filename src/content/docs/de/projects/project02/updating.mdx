@@ -1,0 +1,72 @@
+---
+title: Smartfinch aktualisieren
+description: Spiele neue Versionen von Smartfinch Pi über die Einstellungen oder mit dem Installationsbefehl ein.
+sidebar:
+  order: 8
+---
+
+Es gibt zwei Wege, eine Station zu aktualisieren. Bei beiden bleiben Einstellungen, Erkennungen und Aufnahmen erhalten.
+
+| | Über die Einstellungen | Mit dem Installationsbefehl |
+| --- | --- | --- |
+| Was wird aktualisiert? | Nur das Smartfinch-Programm | Alles: Programm, Systemdienste, Skripte, BirdNET-Dienst und -Modell |
+| Was brauchst du? | Internet auf der Station | Internet auf der Station und SSH-Zugang |
+| Konsole | Nicht nötig | Ein Befehl |
+
+## Über die Einstellungen
+
+<Steps>
+
+1. Die Station braucht Internet: Sie muss mit einem WLAN mit Internetzugang verbunden sein, nicht nur mit ihrem Hotspot.
+   Ein WLAN mit Anmeldeseite, wie in manchen Hotels oder öffentlichen Netzen, lässt die Station nicht durch.
+
+2. Öffne `Einstellungen` → `Gerät` → `Software-Update` und tippe auf `Nach Update suchen`.
+   Die Station sucht nur dann nach Updates, wenn du diesen Knopf drückst.
+
+3. Wird eine neue Version angezeigt, tippe auf `Version … installieren`. Unter `Was ist neu? ↗` steht, was sich geändert hat.
+
+4. Das Programm startet neu. Die Seite ist kurz nicht erreichbar, und die Vogelerkennung pausiert etwa ein bis zwei Minuten.
+   Startet die neue Version nicht, kehrt die Station von selbst zur bisherigen Version zurück.
+
+</Steps>
+
+Die Station sucht über die Einstellungen nur nach stabilen Versionen.
+Solange es nur Vorabversionen gibt, meldet sie `Es ist noch keine Version veröffentlicht.` Eine Vorabversion installierst du mit dem Installationsbefehl.
+
+Stationen mit den Versionen `v0.1.0-rc1`, `rc2` oder `rc3` suchen noch unter der alten Adresse des Projekts und finden über die Einstellungen keine neue Version.
+Aktualisiere sie einmal mit dem Installationsbefehl; danach finden auch die Einstellungen neue Versionen wieder.
+
+### Meldungen und was sie bedeuten
+
+| Meldung (Anfang) | Was zu tun ist |
+| --- | --- |
+| `Keine Verbindung zum Update-Server.` | Die Station hat kein Internet. Prüfe das WLAN unter `Einstellungen` → `Netzwerk`. |
+| `Die sichere Verbindung zum Update-Server wurde abgelehnt; vermutlich geht die Uhr der Station falsch.` | Tippe unter `Allgemein` → `Zeit & Datum` auf `Zeit von diesem Gerät übernehmen` und suche erneut. |
+| `Der Update-Dienst der Station ließ sich nicht starten; es wurde nichts installiert.` | Die Station wurde installiert, bevor es Updates über die Einstellungen gab. Aktualisiere sie einmal mit dem Installationsbefehl. |
+
+## Wann du den Installationsbefehl brauchst
+
+Das Update über die Einstellungen ersetzt nur das Smartfinch-Programm. Nimm den Installationsbefehl, wenn
+
+- in der Beschreibung der neuen Version steht, dass sie mehr als das Programm ändert (Systemdienste, Skripte, BirdNET-Dienst oder -Modell),
+- die Station meldet, dass sich der Update-Dienst nicht starten ließ,
+- das Zurücksetzen eines vergessenen Passworts nicht wirkt (siehe [Fehlerbehebung](../troubleshooting/#passwort-vergessen)),
+- du eine Vorabversion installieren möchtest.
+
+Im Zweifel nimm den Installationsbefehl: Er aktualisiert immer alles und behält deine Daten.
+
+## Mit dem Installationsbefehl
+
+Verbinde dich per SSH mit dem Pi (siehe [Installation per Befehl](../install-script/#smartfinch-installieren)) und führe denselben Befehl aus wie bei der Installation:
+
+```sh
+curl -fsSL https://github.com/birdnet-team/smartfinch-pi/releases/latest/download/install.sh | sudo sh
+```
+
+Für eine bestimmte Version, zum Beispiel eine Vorabversion, nimm den Befehl aus der Beschreibung dieser Version auf der [Download-Seite](https://github.com/birdnet-team/smartfinch-pi/releases).
+
+### Stationen aus dem SD-Image ohne SSH
+
+Im SD-Image ist SSH ausgeschaltet. Hast du SSH nicht im Raspberry Pi Imager eingeschaltet, kannst du den Installationsbefehl nicht ausführen.
+Dann bleibt nur, die Karte mit dem neuen Image neu zu beschreiben, diesmal mit eingeschaltetem SSH (siehe [SD-Karte einrichten](../sd-setup/#optionale-anpassungen-im-imager)).
+**Dabei gehen alle Erkennungen, Aufnahmen und Einstellungen verloren**, und einen Export gibt es noch nicht. Danach richtest du die Station neu ein (siehe [Ersteinrichtung](../first-setup/)).

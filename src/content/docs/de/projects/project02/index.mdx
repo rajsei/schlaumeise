@@ -39,7 +39,7 @@ Am Ende hast du eine Vogelstation mit:
 
 - einem Raspberry Pi mit USB-Mikrofon, der Vogelstimmen aufnimmt,
 - BirdNET, das die Arten direkt auf dem Gerät erkennt,
-- einer Weboberfläche mit den neuesten Erkennungen, Tonaufnahmen, Spektrogrammen und Statistiken,
+- einer Weboberfläche mit den neuesten Erkennungen, Tonaufnahmen, Spektrogrammen, einer Seite für jede Art und Statistiken,
 - einem Artenfilter, der nur Vögel speichert, die an deinem Standort zur jeweiligen Jahreszeit vorkommen,
 - einem eigenen WLAN-Hotspot, über den du die Station auch ohne WLAN in der Nähe erreichst.
 
@@ -48,7 +48,7 @@ Am Ende hast du eine Vogelstation mit:
 <LinkCard
   title="Benötigte Materialien"
   href="./components/"
-  description="Welcher Raspberry Pi, welche SD-Karte und welches Zubehör du brauchst."
+  description="Welcher Raspberry Pi, welche SD-Karte, welches Netzteil und welches Mikrofon du brauchst."
 />
 <br />
 <LinkCard
@@ -78,7 +78,13 @@ Am Ende hast du eine Vogelstation mit:
 <LinkCard
   title="Weboberfläche im Überblick"
   href="./web-interface/"
-  description="Was du auf den Seiten Übersicht, Erkennungen, Statistik und Einstellungen findest."
+  description="Was du auf den Seiten Übersicht, Erkennungen, Arten, Statistik und Einstellungen findest."
+/>
+<br />
+<LinkCard
+  title="Smartfinch aktualisieren"
+  href="./updating/"
+  description="Neue Versionen über die Einstellungen oder mit dem Installationsbefehl einspielen."
 />
 <br />
 <LinkCard
@@ -89,28 +95,58 @@ Am Ende hast du eine Vogelstation mit:
 
 ## Smartfinch Pi oder BirdNET-Pi?
 
-Beide nutzen BirdNET auf dem Raspberry Pi.
-Das Projekt [Das lauschende Vogelhaus](../project01/) baut auf BirdNET-Pi auf, einem Community-Projekt, das über die Konsole installiert und eingerichtet wird.
-Smartfinch Pi ist auf eine Einrichtung ohne Konsole ausgelegt: fertiges SD-Image, Einrichtungsassistent im Browser und ein Hotspot, der von selbst startet, wenn kein bekanntes WLAN erreichbar ist.
-Die Oberfläche gibt es auf Deutsch und Englisch.
+Das Projekt [Das lauschende Vogelhaus](../project01/) baut auf BirdNET-Pi auf, einem Open-Source-Projekt aus der Community.
+Beide erkennen Vögel mit BirdNET direkt auf dem Raspberry Pi, speichern Aufnahmen mit Spektrogramm, filtern Arten nach Standort und Jahreszeit und zeigen die Ergebnisse im Browser.
+Sie unterscheiden sich vor allem darin, wie du sie einrichtest und wofür sie gedacht sind:
+
+| | BirdNET-Pi | Smartfinch Pi |
+| --- | --- | --- |
+| Installation | Raspberry Pi OS Lite (64 Bit) auf die SD-Karte schreiben, dann BirdNET-Pi über die Konsole installieren | Fertiges SD-Image auf die Karte schreiben, alternativ per Befehl installieren |
+| Einrichtung | In der Konsole und in den Einstellungen der Weboberfläche | Einrichtungsassistent im Browser, ohne Konsole |
+| Raspberry Pi Zero 2 W | Läuft nach Anpassungen in der Konsole; nicht alle Funktionen laufen zuverlässig | Dafür ausgelegt; die nötigen Anpassungen macht die Installation selbst |
+| Ohne WLAN in der Nähe | Nur mit einem Hotspot, den du selbst einrichtest | Eigener Hotspot, der von selbst startet |
+| Sprache | Bedienung auf Englisch, Artnamen in vielen Sprachen | Bedienung und Artnamen auf Deutsch und Englisch, weitere Sprachen kommen |
+| Internet und Daten | Erkennt ohne Internet. Auf Wunsch lädt es Erkennungen zu BirdWeather hoch (eine Online-Plattform für Vogelstationen) oder schickt Benachrichtigungen, zum Beispiel aufs Handy | Erkennungen und Aufnahmen bleiben auf der Station. Internet braucht sie nur für Updates |
+| Schutz der Einstellungen | Ein Passwort für Einstellungen und Werkzeuge; anfangs ist keins gesetzt | Passwort mit Schutzstufen, zum Beispiel `Nur ansehen` |
+| Für Gruppen | – | Presets (zum Beispiel eine Ansicht für den Beamer), QR-Codes zum Verbinden, Wetter eintragen |
+| Für Fortgeschrittene | Live-Audio und Live-Spektrogramm, Web-Terminal, Dateimanager, Datenbankzugriff | Wenig: Systemstatus, Mikrofon-Pegeltest, Fehlerprotokoll |
+| Daten sichern | Backup und Wiederherstellung in der Weboberfläche | Noch kein Export |
+| Stand | Seit Jahren im Einsatz, große Community | Vorabversion, noch in Entwicklung |
+
+### Was passt zu dir?
+
+- **BirdNET-Pi**, wenn du gern mit der Konsole arbeitest, viele Funktionen nutzen oder deine Erkennungen mit BirdWeather teilen möchtest. Es ist erprobt, und bei Fragen hilft eine große Community.
+- **Smartfinch Pi**, wenn du die Station ohne Konsole einrichten, ohne WLAN oder Internet betreiben oder mit einer Gruppe nutzen möchtest, etwa in Schule oder Verein. Es ist aber noch eine Vorabversion (siehe [Projektstand](#projektstand)).
+
+## Projektstand
+
+Smartfinch Pi ist noch in Entwicklung. Lies diese Punkte, bevor du die Station mit einer Gruppe nutzt:
+
+- **Vorabversion:** Bisher gibt es nur Vorabversionen (Release Candidates), noch keine stabile Version. Rechne mit Fehlern. Eine spätere Version kann eine neue Installation nötig machen.
+- **Noch nicht auf echten Geräten geprüft:** ob das SD-Image auf jedem Pi-Modell seinen Hotspot startet, ob sich der Einrichtungsassistent auf jedem Handy von selbst öffnet, das Update über die Einstellungen und das Zurücksetzen eines vergessenen Passworts.
+- **Noch kein Export:** Erkennungen kannst du auf der Station ansehen, filtern und anhören, aber nicht als Datei herunterladen. Wird die SD-Karte neu beschrieben, sind sie weg.
+- **Keine verschlüsselte Verbindung:** Die Weboberfläche läuft über `http://`, nicht über `https://`. Nutze für die Station ein Passwort, das du nirgends sonst verwendest.
+- **BirdNET kann sich irren:** Eine Erkennung ist eine gut begründete Vermutung, kein Beweis. Hör dir die Aufnahme an, bevor du dich auf eine seltene Art verlässt.
 
 ## Daten und Lizenz
 
-Aufnahmen und Erkennungen bleiben auf dem Pi. Es gibt kein Benutzerkonto und keinen Cloud-Dienst.
+Aufnahmen und Erkennungen bleiben auf dem Pi. Es gibt kein Benutzerkonto, keinen Cloud-Dienst und kein Tracking.
+Erkennt BirdNET in einer Aufnahme eine menschliche Stimme, behält die Station diese Aufnahme nicht.
+Leise oder entfernte Stimmen erkennt BirdNET aber nicht immer. Stelle das Mikrofon deshalb nicht dort auf, wo Menschen sich oft unterhalten.
 
-Der Programmcode von Smartfinch Pi steht unter der Apache-Lizenz 2.0.
+Der Programmcode von Smartfinch Pi steht unter der MIT-Lizenz.
 Das BirdNET-Modell, mit dem die Station Vogelstimmen erkennt, steht unter der Lizenz CC BY-NC-SA 4.0 und darf nicht kommerziell genutzt werden.
 Deshalb ist auch ein kommerzieller Betrieb von Smartfinch Pi nicht erlaubt.
 
 <LinkCard
   title="Smartfinch Pi auf GitHub"
-  description="Quellcode, Versionen zum Herunterladen und technische Dokumentation."
-  href="https://github.com/rajsei/smartfinch-pi"
+  description="Quellcode, Versionen zum Herunterladen und technische Dokumentation (auf Englisch)."
+  href="https://github.com/birdnet-team/smartfinch-pi"
   isExternal
 />
 
 ## Vorwissen
 
 Du solltest eine Datei herunterladen, ein Programm installieren und dein Handy oder deinen Laptop mit einem WLAN verbinden können.
-Die <Term id="console">Konsole</Term> brauchst du nur für die alternative Installation per Befehl.
+Die <Term id="console">Konsole</Term> brauchst du nur für die alternative Installation per Befehl und für manche Updates.
 Die Download-Seite auf GitHub ist auf Englisch; welche Datei du dort brauchst, steht in der Anleitung.

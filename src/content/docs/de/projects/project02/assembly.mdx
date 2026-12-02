@@ -10,19 +10,21 @@ Raspberry Pi und Netzteil sind nicht wetterfest. Draußen brauchen sie einen ges
 
 ## Den richtigen Platz finden
 
-- **Nah an den Vögeln:** Hecken, Bäume, Futterstellen oder ein ruhiger Gartenrand sind gute Orte. Je näher die Vögel singen, desto sicherer erkennt BirdNET sie.
-- **Wenig Lärm:** Straßen, Lüfter, Klimaanlagen und laufendes Wasser überdecken leise Vogelstimmen.
+- **Nah an den Vögeln:** Hecken, Bäume, Futterstellen, ein Nistkasten oder ein ruhiger Gartenrand sind gute Orte. Je näher die Vögel singen, desto sicherer erkennt BirdNET sie.
+- **Wenig Lärm:** Straßen, Lüfter, Klimaanlagen, Türen und laufendes Wasser überdecken leise Vogelstimmen und führen zu Fehlerkennungen.
+- **Nicht dort, wo Menschen reden:** Stelle das Mikrofon nicht neben eine Bank, einen Eingang oder ein offenes Fenster. Aufnahmen mit einer erkannten menschlichen Stimme behält die Station nicht, leise Stimmen erkennt sie aber nicht immer.
 - **Wind und Regen:** Wind rauscht im Mikrofon. Ein Platz im Windschatten und ein Windschutz aus Schaumstoff oder Fell helfen. Richte das Mikrofon nach unten oder zur Seite, damit kein Regen eindringt.
 - **Strom:** Die Station braucht dauerhaft Strom. Nutze draußen nur Steckdosen und Verlängerungen, die für den Außenbereich geeignet sind.
-- **Schatten:** In der prallen Sonne wird ein geschlossenes Gehäuse schnell heiß. Die Temperatur des Pi siehst du unter `Einstellungen` → `Gerät` im Systemstatus.
-- **Erreichbarkeit:** Steht die Station außerhalb deines WLANs, erreichst du sie über ihren Hotspot. Dafür musst du in der Nähe sein, die Reichweite hängt von Wänden und Pi-Modell ab.
+- **Schatten:** In der prallen Sonne wird ein geschlossenes Gehäuse schnell heiß. Die Temperatur des Pi siehst du unter `Einstellungen` → `Gerät` im `Systemstatus`.
+- **Erreichbarkeit:** Die Station muss dein WLAN erreichen, oder die Geräte, mit denen du sie öffnest, müssen in Reichweite ihres Hotspots sein. Das WLAN des Pi reicht weniger weit als ein Router, besonders durch Wände.
+- **Abgeschlossen:** Wer die SD-Karte herausnimmt, kann alles darauf lesen, auch gespeicherte WLAN-Passwörter. Schließe das Gehäuse ab. Wenn möglich, gib der Station ein eigenes Gäste- oder Geräte-WLAN statt deines Haupt-WLANs.
 
 ## Möglichkeiten für den Aufbau
 
 Für Smartfinch Pi eignen sich dieselben Aufbauten wie für eine BirdNET-Pi-Station:
 
 - **Vogelhaus aus Holz:** sieht gut aus, ist aber nicht wetterfest. Stelle es geschützt auf und hol es bei Regen oder Frost herein.
-- **Abzweigdose aus dem Baumarkt:** ein günstiges, wetterfestes Gehäuse für Pi und Netzteil.
+- **Abzweigdose aus dem Baumarkt:** ein günstiges, wetterfestes Gehäuse für Pi und Netzteil. Achte auf Belüftung.
 - **Nur das Mikrofon nach draußen führen:** Der Pi bleibt drinnen im Trockenen, zum Beispiel auf der Fensterbank, und nur das Mikrofonkabel geht nach draußen.
 
 Bilder und Beispiele zu allen drei Varianten findest du im Projekt „Das lauschende Vogelhaus“:
@@ -33,16 +35,21 @@ Bilder und Beispiele zu allen drei Varianten findest du im Projekt „Das lausch
   description="Beispiele für Gehäuse, Vogelhaus und Fensterbank-Aufbau mit Bildern und Links."
 />
 
+## Mehrere Stationen
+
+Mehrere Stationen können am selben Ort laufen. Gib jeder im Einrichtungsassistenten einen eigenen Namen und klebe ihn als Aufkleber aufs Gehäuse.
+Unter `Einstellungen` → `Gerät` → `Gerät identifizieren` lässt `LED blinken lassen` die grüne LED der Station, mit der du gerade verbunden bist, 30 Sekunden lang blinken.
+
 ## Nach dem Aufstellen prüfen
 
 <Steps>
 
-1. Öffne die Weboberfläche der Station. Auf der `Übersicht` darf kein Hinweis wie „Kein Mikrofon erkannt“ erscheinen.
+1. Öffne die Weboberfläche der Station. Oben muss `BirdNET aktiv` stehen, und auf der `Übersicht` darf kein Hinweis wie „Kein Mikrofon erkannt“ erscheinen.
 
 2. Öffne `Einstellungen` → `Gerät` und tippe beim `Mikrofon-Pegeltest` auf `Pegel testen`.
    Meldet die Station `Pegel in Ordnung`, ist alles bereit.
 
-3. Warte ab: Die ersten Erkennungen erscheinen, sobald ein Vogel in der Nähe singt. Morgens in der Dämmerung sind die meisten Vögel aktiv.
+3. Warte ab: Die ersten Erkennungen erscheinen, sobald ein Vogel in der Nähe singt. Morgens in der Dämmerung und im Frühling sind die meisten Vögel aktiv.
 
 </Steps>
 

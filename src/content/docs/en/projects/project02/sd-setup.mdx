@@ -8,9 +8,9 @@ sidebar:
   order: 3
 ---
 
-Smartfinch comes as a ready-made SD image: Raspberry Pi OS with Smartfinch and the BirdNET model already installed.
-You write it to the microSD card, put the card into the Pi, and the first time you switch it on, the station starts its hotspot with the setup wizard.
-The Pi itself does not need internet for this.
+Smartfinch comes as a ready-made SD image: Raspberry Pi OS (64-bit) with Smartfinch and the BirdNET model already installed.
+You write it to the microSD card, put the card into the Pi, and on first boot the station starts its hotspot with the setup wizard.
+The Pi itself doesn't need internet for this.
 
 ## Requirements
 
@@ -20,16 +20,18 @@ You need a computer with internet access, a microSD card (see [Required componen
 
 <Steps>
 
-1. Open the page with the latest Smartfinch Pi release on GitHub.
+1. Open the releases page of Smartfinch Pi on GitHub.
 
    <LinkCard
-     title="Smartfinch Pi – latest release"
+     title="Smartfinch Pi – releases"
      description="Download page with the SD image and the install command."
-     href="https://github.com/rajsei/smartfinch-pi/releases/latest"
+     href="https://github.com/birdnet-team/smartfinch-pi/releases"
      isExternal
    />
 
-2. Scroll to the `Assets` section and download the file whose name ends in `-arm64.img.xz`, for example `smartfinch-v0.1.0-arm64.img.xz`.
+   Take the top, newest release. As long as there are only pre-releases, it carries the label `Pre-release`; that's fine.
+
+2. Expand the `Assets` section of this release and download the file whose name ends in `-arm64.img.xz`, for example `smartfinch-v0.1.0-rc4-arm64.img.xz`.
    The download can take a few minutes. You don't need to unpack the file; Raspberry Pi Imager reads it directly.
 
 </Steps>
@@ -53,13 +55,14 @@ You need a computer with internet access, a microSD card (see [Required componen
    Check the name and size carefully, because everything on this drive will be erased in the next step.
    ![Raspberry Pi Imager: choosing the storage device](../../../../../assets/images/project01/pi-setup-en/04.png)
 
-6. Next, the Imager offers customisation options (hostname, user, Wi-Fi, SSH).
-   Smartfinch doesn't need any of them, so you can choose `Skip customisation`.
+6. Next, the Imager offers customisation options (hostname, country and time zone, user, Wi-Fi, SSH).
+   Smartfinch also works without them, so you can choose `Skip customisation`.
    The station will then be called `smartfinch-pi` and open its own hotspot on first boot.
+   If your version of the Imager offers no customisation for a custom image, just continue.
    ![Raspberry Pi Imager: customisation with the “Skip customisation” button](../../../../../assets/images/project01/pi-setup-en/05.png)
 
-   When the customisation is still worth it is explained [further below](#optional-customisation-in-the-imager).
-   **Outside Germany**, you should at least set your country (see below).
+   When the customisation is worth it is explained [further below](#optional-customisation-in-the-imager).
+   **Outside Germany**, you should at least set your country and time zone.
 
 7. Start writing and confirm with `I understand, erase and write`.
    ![Raspberry Pi Imager: warning that all data on the card will be erased](../../../../../assets/images/project01/pi-setup-en/13.png)
@@ -75,11 +78,14 @@ Continue with the [initial setup](../first-setup/).
 
 The customisation in the Imager is optional. These are the most important cases:
 
-- **Country:** The image is preset for Wi-Fi operation in Germany. If you run the station in another country, for example the USA, enter your country in the customisation.
-- **User and SSH:** Create a user and enable SSH if you want to update Smartfinch later.
-  Updates are currently installed with a command from the console (see [Install with a command](../install-script/#updating-smartfinch)); there is no update function in the web interface yet.
-  Without SSH, the Pi stays on the version you are writing now.
-- **Hostname:** If you run several stations in the same network, give each its own name. Smartfinch adopts it as the device name.
+- **Country and time zone:** The image is preset for Wi-Fi operation in Germany. If you run the station in another country, for example the USA, enter your country.
+  Also set your time zone: it can't be changed in the Smartfinch settings later.
+- **User and SSH:** Create a user with a strong password and enable SSH if you or someone helping you should be able to log in from the console later.
+  You install new versions of the Smartfinch program through the settings, but some updates need the install command and therefore SSH (see [Updating Smartfinch](../updating/)).
+  Without SSH, you have to rewrite the card for such updates, which deletes all detections and settings.
+- **Hostname:** If you prepare several stations for the same network, give each its own name. Smartfinch adopts it as the device name.
   You can also set the name later in the setup wizard.
 - **Wi-Fi:** If you enter a Wi-Fi network here, the Pi connects to it directly and doesn't open a hotspot as long as that network is in range.
-  You then open the setup wizard from a device on the same Wi-Fi network.
+  You then open the setup wizard from a device on the same Wi-Fi network. Without this entry, you can add your Wi-Fi in the wizard.
+
+**Our recommendation:** Enable SSH if you or someone helping you can use the console. Then the station can also receive updates that the settings can't install.

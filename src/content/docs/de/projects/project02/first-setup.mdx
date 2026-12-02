@@ -18,7 +18,7 @@ Beim ersten Start öffnet die Station einen eigenen WLAN-Hotspot.
 1. Stecke die microSD-Karte in den Raspberry Pi.
 
 2. Schließe das USB-Mikrofon an.
-   Beim Raspberry Pi Zero 2 W gehört der microUSB-OTG-Adapter in die Buchse mit der Beschriftung `USB`, nicht in die Buchse `PWR IN`.
+   Beim Raspberry Pi Zero 2 W gehört der Micro-USB-OTG-Adapter in die Buchse mit der Beschriftung `USB`, nicht in die Buchse `PWR IN`.
 
 3. Verbinde den Pi mit dem Netzteil. Eine LED am Pi leuchtet oder blinkt.
    Der erste Start dauert einige Minuten, weil das System die SD-Karte vorbereitet. Trenne den Pi in dieser Zeit nicht vom Strom.
@@ -33,47 +33,49 @@ Beim ersten Start öffnet die Station einen eigenen WLAN-Hotspot.
 <Steps>
 
 1. Öffne die WLAN-Einstellungen deines Handys, Tablets oder Laptops.
-   Nach ein paar Minuten erscheint ein WLAN, dessen Name mit `Smartfinch-` beginnt, zum Beispiel `Smartfinch-a1b2`.
+   Nach ein paar Minuten erscheint ein WLAN, dessen Name mit `Smartfinch-` beginnt, zum Beispiel `Smartfinch-a1b2`. Die vier Zeichen am Ende sind bei jeder Station anders.
 
 2. Verbinde dich mit diesem WLAN. Beim ersten Start hat der Hotspot kein Passwort.
 
-3. Dein Gerät meldet eventuell, dass dieses WLAN keinen Internetzugang hat. Das ist normal.
-   Wähle die Option, mit der du trotzdem verbunden bleibst, zum Beispiel `Verbunden bleiben`.
-
-4. Öffne den Browser und gib diese Adresse ein:
+3. Meist öffnet sich jetzt von selbst ein Anmeldefenster mit dem Einrichtungsassistenten, wie in manchen öffentlichen WLANs.
+   Öffnet sich nichts, öffne den Browser und gib diese Adresse ein:
 
    ```
-   http://smartfinch-pi.local:8080
+   http://10.42.0.1
    ```
 
-   Lädt die Seite nicht, nimm stattdessen diese Adresse:
-
-   ```
-   http://10.42.0.1:8080
-   ```
-
-   Die Seite öffnet sich nicht von selbst wie in manchen öffentlichen WLANs. Du musst die Adresse eintippen.
+4. Dein Gerät meldet eventuell, dass dieses WLAN keinen Internetzugang hat. Das ist normal.
+   Fragt Android, ob du trotzdem verbunden bleiben möchtest, wähle `Ja`.
 
 </Steps>
 
+### Der Hinweis „Mit dem Hotspot verbunden“
+
+Auf Handys erscheint über dem Assistenten der Hinweis `Mit dem Hotspot verbunden` mit der Schaltfläche `Fertig`.
+Das Anmeldefenster ist ein kleiner eigener Browser, der sich schließt, sobald du es verlässt. Für den Assistenten reicht es.
+
+- Tippst du auf `Fertig`, öffnet auch dein normaler Browser die Station unter `http://10.42.0.1`.
+- Solange dein Handy mit dem Hotspot verbunden ist, funktionieren andere Apps und Webseiten nicht, auch nicht über mobile Daten. Wechsle danach wieder in dein normales WLAN.
+
 > **Kein Hotspot, weil der Pi schon im WLAN ist?** Hast du im Raspberry Pi Imager ein WLAN eingetragen oder Smartfinch [per Befehl installiert](../install-script/), verbindet sich der Pi mit diesem WLAN und öffnet keinen Hotspot.
-> Öffne die Adresse dann von einem Gerät im selben WLAN aus. Hast du einen eigenen Hostnamen vergeben, lautet sie `http://<dein-hostname>.local:8080`.
+> Öffne dann von einem Gerät im selben WLAN die Adresse `http://smartfinch-pi.local`. Hast du einen eigenen Hostnamen vergeben, lautet sie `http://<dein-hostname>.local`.
 
 ## Der Einrichtungsassistent
 
-Der Assistent führt dich in sechs Schritten durch die Einrichtung.
+Der Assistent führt dich in sechs Schritten durch die Einrichtung. Mit `Weiter` und `Zurück` wechselst du zwischen den Schritten.
 Alles, was du hier festlegst, kannst du später in den Einstellungen ändern.
 
 ### 1. Willkommen
 
-Wähle die Sprache der Oberfläche (Deutsch oder English) und tippe auf `Einrichtung starten`.
+Wähle die Sprache der Oberfläche (Deutsch oder Englisch) und tippe auf `Einrichtung starten`.
 
 ### 2. Gerätename
 
 Gib der Station einen Namen, zum Beispiel `vogelstation-garten`.
-Unter diesem Namen erreichst du sie später im Netzwerk: `http://vogelstation-garten.local:8080`.
+Unter diesem Namen erreichst du sie später im Netzwerk: `http://vogelstation-garten.local`.
 Erlaubt sind Kleinbuchstaben, Ziffern und Bindestriche. Leerzeichen werden zu Bindestrichen, Umlaute werden umgeschrieben (ü wird zu ue).
 
+Alle Geräte im selben Netzwerk sehen diesen Namen. Nimm deshalb keine Namen von Personen, sondern zum Beispiel einen Vogel-, Orts- oder Raumnamen.
 Betreibst du mehrere Stationen, gib jeder einen eigenen Namen. Der Name wird erst beim Abschluss der Einrichtung übernommen.
 
 ### 3. Standort
@@ -81,18 +83,18 @@ Betreibst du mehrere Stationen, gib jeder einen eigenen Namen. Der Name wird ers
 Tippe auf der Karte auf den Ort, an dem die Station später aufnimmt, oder suche den nächsten größeren Ort.
 Die Karte funktioniert ohne Internet.
 
-Mit dem Standort speichert BirdNET nur Vögel, die dort zur jeweiligen Jahreszeit vorkommen. Das verhindert viele Fehlerkennungen.
+Mit dem Standort speichert BirdNET nur Vögel, die dort zur jeweiligen Jahreszeit vorkommen. Das verhindert viele Fehlerkennungen, zum Beispiel von Arten anderer Kontinente.
 Auf 10 bis 25 Kilometer genau reicht; eine genaue Adresse wird nicht gebraucht und gespeichert wird nur ein auf etwa einen Kilometer gerundeter Punkt.
-Im Feld darüber kannst du den Platz beschreiben, zum Beispiel „Garten, Nordseite“.
+Im Feld darüber kannst du dem Standort einen Namen geben, zum Beispiel „Garten, Nordseite“.
 
 Mit `Weiter` wird der Standort gespeichert. Lässt du ihn leer, speichert die Station alle Vogelarten.
 
 ### 4. Notfall-Hotspot
 
-Ist kein bekanntes WLAN erreichbar, öffnet die Station ihren Hotspot. So erreichst du sie immer, auch draußen ohne WLAN.
+Ist kein gespeichertes WLAN erreichbar, öffnet die Station ihren Hotspot. So erreichst du sie immer, auch draußen ohne WLAN.
 
-Lege hier den Namen des Hotspots und ein Passwort mit mindestens acht Zeichen fest und tippe auf `Hotspot speichern`.
-Ohne Passwort kann sich jede Person in Reichweite mit der Station verbinden. Schreib dir Name und Passwort auf.
+Behalte den Namen des Hotspots oder ändere ihn. Lege ein Passwort mit mindestens acht Zeichen fest, gib es unter `Passwort wiederholen` ein zweites Mal ein und tippe auf `Hotspot speichern`.
+Ohne Passwort kann sich jede Person in Reichweite mit der Station verbinden und mitlesen, was übertragen wird, auch das Passwort für die Einstellungen. Schreib dir Name und Passwort auf.
 
 Bist du gerade über den Hotspot verbunden, bricht die Verbindung beim Speichern kurz ab.
 Verbinde dich danach mit dem Hotspot unter seinem neuen Namen und mit dem neuen Passwort und lade die Seite neu.
@@ -105,12 +107,18 @@ Während der Suche kann die Verbindung zum Hotspot kurz abbrechen.
 
 Die Station wechselt erst nach dem Abschluss der Einrichtung in das WLAN.
 Du kannst mehrere WLANs speichern; die Station verbindet sich mit dem ersten erreichbaren aus der Liste.
-Ohne WLAN ist die Station nur über ihren Hotspot erreichbar. Für eine Station, die allein draußen steht, ist das völlig in Ordnung.
+Ein gespeichertes WLAN lässt sich in den Einstellungen bisher nicht wieder entfernen, nur sein Passwort ändern.
+
+Überspringe den Schritt, wenn
+
+- die Station nur über ihren Hotspot laufen soll, zum Beispiel allein draußen. Das ist völlig in Ordnung.
+- das WLAN keine Verbindungen zwischen Geräten erlaubt, wie viele Gäste- und Firmen-WLANs (siehe [Fehlerbehebung](../troubleshooting/#geräte-im-gemeinsamen-wlan-erreichen-die-station-nicht)).
+- die Personen, die die Station einrichten, das WLAN-Passwort nicht erfahren sollen.
 
 ### 6. Fertig
 
-Der letzte Schritt zeigt eine Zusammenfassung: Gerätename, die Adresse nach der Einrichtung, Standort, Hotspot und WLAN.
-Mach am besten ein Foto davon.
+Der letzte Schritt zeigt eine Zusammenfassung: Gerätename, Adresse danach, Standort, Hotspot und WLAN.
+Mach am besten ein Foto davon. Die Zeile `Adresse danach` ist ab jetzt die Adresse deiner Station.
 
 - **Mikrofon prüfen:** Tippe auf `Pegel testen`. Die Station nimmt zwei Sekunden auf und meldet `Pegel in Ordnung`, `Pegel zu niedrig` oder `Kein Signal`.
 - **Gerät identifizieren:** `LED blinken lassen` lässt die grüne LED am Pi 30 Sekunden lang blinken. So siehst du, welche Station du gerade einrichtest.
@@ -118,14 +126,26 @@ Mach am besten ein Foto davon.
 
 Tippe zum Schluss auf `Einrichtung abschließen`. Danach erscheint die Übersicht der Station.
 
+Geht die Uhr der Station falsch, übernimmt der Assistent die Uhrzeit von deinem Handy oder Laptop. Ohne Internet hat der Pi keine andere Quelle für die richtige Zeit.
+
 ## Nach der Einrichtung
 
-- **Mit WLAN:** Nach spätestens etwa fünf Minuten wechselt die Station in das gespeicherte WLAN und der Hotspot verschwindet.
-  Verbinde dein Gerät wieder mit diesem WLAN und öffne `http://<gerätename>.local:8080`.
-- **Ohne WLAN oder außer Reichweite:** Die Station bleibt im Hotspot. Verbinde dich mit dem Hotspot und öffne `http://10.42.0.1:8080`.
+- **Mit WLAN:** Sobald das gespeicherte WLAN in Reichweite ist, verlässt die Station den Hotspot und verbindet sich damit, spätestens nach etwa fünf Minuten.
+  Verbinde dein Gerät wieder mit diesem WLAN und öffne die Adresse aus der Zusammenfassung, zum Beispiel `http://vogelstation-garten.local`.
+- **Ohne WLAN oder außer Reichweite:** Die Station bleibt im Hotspot. Verbinde dich mit dem Hotspot und öffne `http://10.42.0.1`.
 
 Ist das WLAN einmal nicht erreichbar, zum Beispiel nach einem Stromausfall, öffnet die Station wieder ihren Hotspot und kehrt von selbst ins WLAN zurück, sobald es wieder da ist.
 
 Tipp: Speichere die Adresse als Lesezeichen oder lege sie über das Browsermenü auf dem Startbildschirm deines Handys ab.
 
-Lässt sich die Seite nicht öffnen, hilft die [Fehlerbehebung](../troubleshooting/).
+Lässt sich die Adresse mit `.local` nicht öffnen, zum Beispiel auf manchen Android-Handys, findest du in der [Fehlerbehebung](../troubleshooting/#die-seite-lädt-nicht), wie du die Station über ihre IP-Adresse erreichst.
+
+## Empfohlene nächste Schritte
+
+Alle unter `Einstellungen` in der Weboberfläche:
+
+1. **`Sicherheit` → `Schutz aktivieren`:** Lege ein Passwort für die Einstellungen fest, damit andere im Netzwerk weder WLAN noch Namen ändern oder Erkennungen löschen können (siehe [Einstellungen mit einem Passwort schützen](../web-interface/#einstellungen-mit-einem-passwort-schützen)).
+2. **`Allgemein` → `Preset (Projekt-Konfiguration)`:** Lege fest, was die Station anzeigt (siehe [Presets](../web-interface/#presets)).
+3. **`Gerät` → `Mikrofon-Pegeltest`,** sobald die Station an ihrem endgültigen Platz steht.
+4. **`Netzwerk` → `QR-Codes zum Verbinden`:** Drucke die Codes aus oder zeige sie über den Beamer, damit sich andere ohne Tippen verbinden können: erst den WLAN-Code scannen, dann den Code mit der Adresse.
+   Im WLAN enthält der Adress-Code die IP-Adresse der Station, weil sie auf jedem Handy funktioniert. Bevor du den Code ausdruckst, lass der Station im Router eine feste Adresse geben. Sonst bekommt sie zum Beispiel nach einem Stromausfall eine neue Adresse und der gedruckte Code funktioniert nicht mehr.

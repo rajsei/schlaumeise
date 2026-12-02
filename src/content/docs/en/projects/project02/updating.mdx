@@ -1,0 +1,72 @@
+---
+title: Updating Smartfinch
+description: Install new versions of Smartfinch Pi through the settings or with the install command.
+sidebar:
+  order: 8
+---
+
+There are two ways to update a station. Both keep the settings, detections and recordings.
+
+| | Through the settings | With the install command |
+| --- | --- | --- |
+| What is updated? | Only the Smartfinch program | Everything: program, system services, scripts, BirdNET service and model |
+| What do you need? | Internet on the station | Internet on the station and SSH access |
+| Console | Not needed | One command |
+
+## Through the settings
+
+<Steps>
+
+1. The station needs internet: it must be connected to a Wi-Fi network with internet access, not only to its hotspot.
+   A network with a sign-in page, as in some hotels or public networks, doesn't let the station through.
+
+2. Open `Settings` → `Device` → `Software update` and tap `Check for updates`.
+   The station only looks for updates when you press this button.
+
+3. If a new version is shown, tap `Install version …`. `What's new? ↗` shows what has changed.
+
+4. The program restarts. The page is unreachable for a moment, and bird detection pauses for about one to two minutes.
+   If the new version doesn't start, the station returns to the previous version by itself.
+
+</Steps>
+
+Through the settings, the station only looks for stable releases.
+As long as there are only pre-releases, it reports `No version has been released yet.` Install a pre-release with the install command.
+
+Stations with version `v0.1.0-rc1`, `rc2` or `rc3` still look at the project's old address and never find a new version through the settings.
+Update them once with the install command; after that, the settings find new versions again.
+
+### Messages and what they mean
+
+| Message (beginning) | What to do |
+| --- | --- |
+| `No connection to the update server.` | The station has no internet. Check the Wi-Fi under `Settings` → `Network`. |
+| `The secure connection to the update server was refused, probably because the station's clock is wrong.` | Tap `Set time from this device` under `General` → `Time & date` and check again. |
+| `The station's update service could not be started; nothing was installed.` | The station was installed before updates through the settings existed. Update it once with the install command. |
+
+## When you need the install command
+
+The update through the settings only replaces the Smartfinch program. Use the install command when
+
+- the notes of the new release say that it changes more than the program (system services, scripts, BirdNET service or model),
+- the station reports that its update service could not be started,
+- resetting a forgotten password has no effect (see [Troubleshooting](../troubleshooting/#forgotten-password)),
+- you want to install a pre-release.
+
+When in doubt, use the install command: it always updates everything and keeps your data.
+
+## With the install command
+
+Connect to the Pi via SSH (see [Install with a command](../install-script/#installing-smartfinch)) and run the same command as for the installation:
+
+```sh
+curl -fsSL https://github.com/birdnet-team/smartfinch-pi/releases/latest/download/install.sh | sudo sh
+```
+
+For a specific version, for example a pre-release, use the command from the notes of that release on the [releases page](https://github.com/birdnet-team/smartfinch-pi/releases).
+
+### Stations from the SD image without SSH
+
+SSH is switched off in the SD image. If you didn't switch on SSH in Raspberry Pi Imager, you can't run the install command.
+The only way then is to write the new image to the card again, this time with SSH switched on (see [Setting up the SD card](../sd-setup/#optional-customisation-in-the-imager)).
+**This deletes all detections, recordings and settings**, and there is no export yet. Then set up the station again (see [Initial setup](../first-setup/)).

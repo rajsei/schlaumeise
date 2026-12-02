@@ -1,79 +1,142 @@
 ---
 title: Weboberfläche im Überblick
-description: Was du auf den Seiten Übersicht, Erkennungen, Statistik und Einstellungen von Smartfinch Pi findest.
+description: Was du auf den Seiten Übersicht, Erkennungen, Arten, Statistik und Einstellungen von Smartfinch Pi findest.
 sidebar:
   order: 7
 ---
 
-Die Weboberfläche öffnest du im Browser unter `http://<gerätename>.local:8080` oder im Hotspot unter `http://10.42.0.1:8080`.
-Über das Menü erreichst du vier Seiten: `Übersicht`, `Erkennungen`, `Statistik` und `Einstellungen`.
+Die Weboberfläche öffnest du im Browser unter `http://<gerätename>.local` oder im Hotspot unter `http://10.42.0.1`.
+Alle Geräte, die diese Adresse öffnen, sehen dieselben Erkennungen. Benutzerkonten gibt es nicht.
+
+Über das Menü erreichst du fünf Seiten: `Übersicht`, `Erkennungen`, `Arten`, `Statistik` und `Einstellungen`.
 Welche davon sichtbar sind, kann über ein Preset eingeschränkt werden (siehe [unten](#presets)).
+
+Oben zeigt die Station, ob die Vogelerkennung läuft: `BirdNET aktiv`, `Analyse pausiert`, `BirdNET startet …` oder `BirdNET Fehler`.
+Ist ein Passwort für die Einstellungen gesetzt, steht dort außerdem `Anmelden` oder `Abmelden`.
 
 ## Übersicht
 
-Die Startseite zeigt, was die Station heute gehört hat:
+Die Startseite zeigt, was die Station heute gehört hat, zum Beispiel:
 
-- Anzahl der Erkennungen und Arten von heute, wann zuletzt ein Vogel erkannt wurde und welche Arten am häufigsten waren,
-- die neuesten Erkennungen,
-- einen Hinweis, wenn etwas zu tun ist, zum Beispiel wenn die Vogelerkennung pausiert ist (`Jetzt starten`) oder kein Mikrofon gefunden wurde,
-- das Wetter des Tages, das du hier auch eintragen kannst. Das Wetter lässt sich in den Einstellungen abschalten.
+- `Heute in Zahlen`: Erkennungen und Arten von heute und wann zuletzt ein Vogel erkannt wurde,
+- die `Aktivitätskurve heute` und den `Tagesverlauf`,
+- `Neueste Erkennungen`,
+- `Wetter heute`, das du hier auch eintragen kannst. Das Wetter lässt sich in den Einstellungen abschalten.
+
+Ist etwas zu tun, erscheint ein Hinweis, zum Beispiel wenn die Vogelerkennung pausiert ist (`Jetzt starten`) oder kein Mikrofon gefunden wurde.
+Mit `Anpassen` änderst du Reihenfolge und Auswahl der Bausteine und die Seite, mit der sich Smartfinch öffnet. Das gilt nur für das Gerät, auf dem du es einstellst.
 
 ## Erkennungen
 
-Jede Erkennung erscheint als Karte mit:
+Jede Erkennung erscheint mit:
 
 - dem Namen der Art und ihrem wissenschaftlichen Namen,
-- der Sicherheit, mit der BirdNET die Art erkannt hat: `Sehr sicher` ab 90 %, `Wahrscheinlich` ab 75 %, darunter `Möglich`,
+- der Sicherheit, mit der BirdNET die Art erkannt hat (siehe unten),
 - der Uhrzeit,
-- der Tonaufnahme zum `Anhören` und einem Spektrogramm, das die Tonhöhe über die Zeit zeigt,
-- einem Link `Mehr über diese Art ↗`,
-- weiteren Angaben unter `Details`, wo du die Erkennung oder nur ihre Aufnahme auch löschen kannst.
+- der Tonaufnahme zum Abspielen und einem Spektrogramm. Es zeigt die Aufnahme als Bild: die Zeit von links nach rechts, die Tonhöhe von unten nach oben. Jede Aufnahme ist 3 Sekunden lang.
 
-Die Seite `Alle Erkennungen` listet alle bisherigen Erkennungen, die neuesten zuerst.
+Tippst du eine Erkennung an, klappen weitere Angaben auf, zum Beispiel der Link `Mehr über diese Art ↗` und der Mülleimer-Knopf.
+Der Mülleimer bietet `Nur Aufnahme löschen`, `Erkennung löschen` und `… sperren` an (siehe [Artenlisten](#artenlisten)).
 
-Auch eine sichere Erkennung kann falsch sein. Hör dir die Aufnahme an, wenn dir eine Art ungewöhnlich vorkommt.
+Die Seite `Erkennungen` listet alle bisherigen Erkennungen, die neuesten zuerst.
+Du kannst sie nach Zeitraum, Art, Sicherheit und Aufnahme filtern und die Sortierung ändern.
+
+### Wie sicher ist sich BirdNET?
+
+Für jedes 3-Sekunden-Stück der Aufnahme berechnet BirdNET pro Art eine Sicherheit zwischen 0 und 100 %.
+Sie sagt, wie gut der Klang zu dem passt, was BirdNET über diese Art gelernt hat. Sie ist nicht die Wahrscheinlichkeit, dass die Erkennung stimmt: Auch eine quietschende Tür kann einen hohen Wert für eine Eule bekommen.
+
+| Anzeige | Sicherheit |
+| --- | --- |
+| `Sehr sicher` | ab 90 % |
+| `Wahrscheinlich` | 75 % bis unter 90 % |
+| `Möglich` | unter 75 % |
+
+Gespeichert werden nur Erkennungen ab der `Mindest-Sicherheit`, voreingestellt sind 70 %.
+Hör dir die Aufnahme an und schau auf das Spektrogramm, bevor du eine Erkennung zählst, besonders bei seltenen Arten und bei `Möglich`.
+
+## Arten
+
+Die Seite `Arten` zeigt alle Vogelarten, die die Station gehört hat, mit ihrer Anzahl im gewählten Zeitraum und wann sie zuletzt zu hören waren.
+Ein Tipp auf eine Art öffnet ihre eigene Seite: Namen, Anzahl der Erkennungen, wann sie zum ersten und zum letzten Mal gehört wurde, zu welcher Tageszeit sie in den letzten 30 Tagen aktiv war, die besten Aufnahmen und die neuesten Erkennungen.
 
 ## Statistik
 
-Die Statistik zeigt die Erkennungen über längere Zeit:
+Die Statistik zeigt die Erkennungen über längere Zeit, in drei Abschnitten:
 
-- **Zeitverlauf:** Erkennungen und Arten pro Tag, Woche, Monat oder Jahr als Balken und Tabelle.
-- **Aktivität nach Tageszeit:** Für jede Art eine kleine Kurve über 24 Stunden mit Sonnenauf- und -untergang. So siehst du, welche Arten früh morgens und welche abends singen.
-- **Tages-Heatmap:** eine Zeile pro Art und eine Spalte pro Stunde für einen ausgewählten Tag.
-- **Arten:** alle erkannten Arten mit ihrer Anzahl. Ein Tipp auf eine Art zeigt ihre Erkennungen.
+- **Tagesübersicht:** eine Zeile pro Art und eine Spalte pro Stunde für einen ausgewählten Tag, mit Tageslicht und Wetter. Darunter steht, welche Art an diesem Tag zuerst gesungen hat („Wer singt zuerst?“).
+- **Kalender:** ein Kästchen pro Tag. Die Farbe zeigt, wie viele Erkennungen oder Arten es an diesem Tag gab. Ein Tipp auf einen Tag öffnet ihn.
+- **Verlauf:** Erkennungen und Arten pro Tag, Woche, Monat oder Jahr als Balken und Tabelle.
 
-Hast du Wetter eingetragen, kannst du die Statistik nach Wetter filtern, zum Beispiel nur sonnige Tage anzeigen.
+Hast du Wetter eingetragen, kannst du Übersicht, Erkennungen, Arten und Statistik mit `Nach Wetter filtern` einschränken, zum Beispiel auf sonnige Tage.
 
 ## Einstellungen
 
-Die Einstellungen sind in fünf Bereiche aufgeteilt:
+Die Einstellungen sind in sechs Bereiche aufgeteilt:
 
 | Bereich | Was du dort findest |
 | --- | --- |
 | `Allgemein` | Darstellung (hell/dunkel), Sprache und Formate, Preset, Wetter, Standort, Zeit & Datum |
-| `Gerät` | Systemstatus (z. B. Temperatur), Mikrofon-Pegeltest, gespeicherte Aufnahmen, Gerät identifizieren, Neustart & Ausschalten |
-| `Netzwerk` | Name & Adresse der Station, WLANs, Notfall-Hotspot |
-| `Sicherheit` | Passwort für die Einstellungen |
-| `Analyse` | Vogelerkennung starten oder pausieren, erkannte Tiergruppen, Feineinstellungen, Fehlerprotokoll |
+| `Gerät` | Systemstatus (z. B. Temperatur und Mikrofon), Meldungen, Mikrofon-Pegeltest, Aufnahmen speichern, Gerät identifizieren, Software-Update, Neustart & Ausschalten |
+| `Netzwerk` | Name & Adresse der Station, WLANs, Notfall-Hotspot, QR-Codes zum Verbinden |
+| `Sicherheit` | Passwort für die Einstellungen und Schutzstufe |
+| `Analyse` | Vogelerkennung starten oder pausieren, erkannte Tiergruppen, Artenlisten, Feineinstellungen, Artenfilter nach Ort und Jahreszeit, Fehlerprotokoll |
+| `Feedback` | Problem oder Idee als Issue auf GitHub melden, technischen Bericht kopieren |
+
+Die Sprache gilt für alle, die diese Station nutzen. Hell oder dunkel gilt nur für das Gerät, auf dem du es auswählst.
 
 ### Einstellungen mit einem Passwort schützen
 
-Ohne Passwort kann jede Person, die die Weboberfläche öffnen kann, auch die Einstellungen ändern.
+Ohne Passwort kann jede Person, die die Weboberfläche öffnen kann, auch die Einstellungen ändern, sogar WLAN, Namen und Schutz.
 Unter `Sicherheit` legst du mit `Schutz aktivieren` ein Passwort mit mindestens acht Zeichen fest.
-Danach fragt die Station bei jeder Änderung nach dem Passwort. Übersicht, Erkennungen und Statistik bleiben für alle sichtbar.
+Auf dem Gerät, auf dem du es festlegst, bleibst du angemeldet; andere Geräte brauchen ab dann das Passwort.
 
-Merke dir das Passwort gut. Ohne Passwort lassen sich die Einstellungen danach nicht mehr ändern.
+Die `Schutzstufe` legt fest, was ohne Anmeldung möglich ist:
+
+| Schutzstufe | Ohne Anmeldung möglich |
+| --- | --- |
+| `Nur ansehen` | Nichts ändern oder löschen. Für Stationen, die viele oder unbekannte Personen erreichen. |
+| `Standard` | Wetter eintragen und das Gerät prüfen (Systemstatus, Mikrofontest). Das ist die Voreinstellung. |
+| `Forschen` | Zusätzlich die Analyse ausprobieren (starten und pausieren, Tiergruppen, Feineinstellungen, Artenlisten) und Erkennungen löschen. |
+| `Benutzerdefiniert` | Jeden dieser Bereiche einzeln festlegen. |
+
+Netzwerk, Sicherheit, Sprache, Preset, Standort, Uhrzeit, Speicher, Update und Neustart sind immer durch das Passwort geschützt.
+Erkennungen ansehen, Aufnahmen anhören und hell/dunkel umschalten bleibt immer für alle möglich.
+
+Eine Anmeldung gilt nur für das Gerät, auf dem sie erfolgt ist. Sie endet nach 30 Minuten ohne Aktivität, spätestens nach 12 Stunden.
+Die Verbindung zur Station ist nicht verschlüsselt. Nimm deshalb ein Passwort, das du nirgends sonst verwendest.
+Passwort vergessen? Dann hilft die [Fehlerbehebung](../troubleshooting/#passwort-vergessen).
 
 ### Presets
 
-Ein Preset legt fest, welche Seiten und Funktionen sichtbar sind. Du wählst es unter `Allgemein` → `Preset`:
+Ein Preset legt fest, welche Seiten und Funktionen sichtbar sind. Du wählst es unter `Allgemein` → `Preset (Projekt-Konfiguration)` → `Preset anwenden`:
 
-- **Schulhof-Vögel voll:** alle Seiten, mit Link zu Infos über jede Art. Das ist die Voreinstellung.
-- **Selbst recherchieren:** wie oben, aber ohne Link zu Artinfos, damit man selbst nachschlagen kann.
-- **Nur Anzeige/Beamer:** nur die Übersicht in großer Schrift, ohne Menü und Bedienknöpfe.
+- **Vollansicht:** alle Seiten, mit Link `Mehr über diese Art` (Wikipedia). Das ist die Voreinstellung.
+- **Selbst recherchieren:** wie oben, aber ohne Link zu Artinfos, damit man selbst nachschlagen kann. Die Artnamen bleiben sichtbar.
+- **Nur Anzeige/Beamer:** nur die Übersicht in großer Schrift, ohne Menü und Bedienknöpfe. Für einen Beamer oder einen Bildschirm im Flur.
 
-Die Einstellungen bleiben bei jedem Preset erreichbar, wenn du die Adresse direkt aufrufst: `http://<gerätename>.local:8080/#/settings`.
-Ein Preset ist kein Schutz. Dafür ist das Passwort da.
+Bei `Nur Anzeige/Beamer` fehlt das Menü. Das Zahnrad oben rechts öffnet die Einstellungen; dort führt das Haus-Symbol an derselben Stelle zurück zur Übersicht.
+Auch die Adresse mit `/#/settings` am Ende funktioniert, zum Beispiel `http://vogelstation-garten.local/#/settings`.
+Ein Preset ist kein Schutz, es blendet nur aus. Um Änderungen zu verhindern, setze ein Passwort.
+
+### Artenlisten
+
+Unter `Analyse` → `Artenlisten` legst du fest, welche Arten die Station speichert:
+
+- **Alle Arten, außer gesperrten** (Voreinstellung): gut zum Beobachten und Forschen, auch seltene Gäste werden erfasst.
+- **Nur Arten von der Artenliste:** für eine feste Auswahl, zum Beispiel die Gartenvögel eines Projekts. Weniger Fehlerkennungen, aber Arten, die nicht auf der Liste stehen, fehlen, auch wenn sie da waren.
+
+Wird dasselbe Geräusch immer wieder falsch erkannt, zum Beispiel eine quietschende Tür als Waldkauz, sperre die Art: Tippe bei der Erkennung auf den Mülleimer und wähle `… sperren`.
+Neue Erkennungen einer gesperrten Art werden nicht gespeichert. Bereits gespeicherte werden ausgeblendet, nicht gelöscht. Entsperren kannst du sie unter `Analyse` → `Artenlisten`.
+Listen lassen sich als Textdatei importieren und exportieren (eine Art pro Zeile).
+
+Neben Vögeln kennt BirdNET einige Säugetiere, Insekten und Amphibien, fast alle aus Nordamerika. In Europa sind das meist Fehlalarme; sie sind deshalb voreingestellt ausgeschaltet (`Analyse` → `Erkannte Tiergruppen`).
+Menschliche Stimmen und Geräusche werden nie gespeichert.
+
+### Aufnahmen und Speicher
+
+Unter `Gerät` → `Aufnahmen speichern` legst du fest, wie lange Aufnahmen aufbewahrt werden. Voreingestellt sind 14 Tage.
+Wird der Platz auf der SD-Karte knapp, löscht die Station zuerst die ältesten Aufnahmen; die Erkennung selbst bleibt in der Liste.
 
 ### Uhrzeit ohne Internet
 

@@ -3,46 +3,133 @@ title: Troubleshooting
 description: What to do if the hotspot is missing, the web interface won't load or the station doesn't detect any birds.
 next: false
 sidebar:
-  order: 8
+  order: 9
 ---
+
+Many problems leave a trace under `Settings` → `Device` → `Notices` and under `Settings` → `Analysis` → `Error log`.
 
 ## The hotspot doesn't appear
 
-- After switching on, wait about five minutes. The first boot takes longer than later ones.
+- Wait about five minutes after switching on. The first boot takes longer than later ones.
 - Check whether an LED on the Pi lights up or blinks. If everything stays dark, check the power supply and cable.
-- Did you enter a Wi-Fi network in Raspberry Pi Imager? Then the Pi connects to that network and doesn't open a hotspot. Open the web interface from a device on the same Wi-Fi network.
-- If the station is already set up and a saved Wi-Fi network is in range, it is on that network instead of in hotspot mode. You reach it through the Wi-Fi network then, too.
+- Did you enter a Wi-Fi network in Raspberry Pi Imager? Then the Pi connects to that network and doesn't open a hotspot. Open the web interface from a device on the same network.
+- If the station is already set up and a saved network is in range, it is on that network instead of in hotspot mode. You can reach it through that network.
+- If you gave the hotspot your own name in the wizard, look for that name. Stations set up with early versions are called `Smartfinch-Pi-Hotspot`.
 - If none of this helps, write the image to the SD card again (see [Setting up the SD card](../sd-setup/)) and restart the Pi.
 
-## The page doesn't load
+## The page won't load
 
-- Check that your device is still connected to the hotspot or to the same Wi-Fi network as the station.
-  Some phones drop a network without internet after a short time.
-- Check the address: it starts with `http://` (not `https://`) and ends with `:8080`.
-- If `http://<device-name>.local:8080` doesn't work, use the IP address: in hotspot mode `http://10.42.0.1:8080`, on Wi-Fi the address shown in the settings under `Network` → `Name & address` or in your router.
-  Older Android phones don't understand addresses ending in `.local`.
-- Briefly switch off mobile data on your phone. Some phones otherwise send requests to the mobile network instead of to the station.
-- If you changed the device name, the old `.local` address no longer works. Update your bookmarks.
+- Check that your device is still connected to the hotspot or to the same Wi-Fi network as the station, not to a guest network or mobile data.
+  Some phones disconnect from a network without internet after a short while.
+- Check the address: it starts with `http://`, not `https://`. Older addresses ending in `:8080` still work.
+- Briefly switch off mobile data on your phone. Otherwise, some phones send requests to the mobile network instead of to the station.
+- If you changed the device name, the old `.local` address no longer works. You will need to update your bookmarks.
+
+### If the `.local` address doesn't work
+
+Addresses like `http://garden-station.local` only work if both the device and the network play along:
+
+- **The device must support them.** Windows 10 and newer, macOS, iOS and most Linux systems do. **Android** only does from version 12 or 13, depending on the manufacturer.
+- **The network must let them through.** Many guest and company networks and some routers and mesh systems filter them out.
+
+Then use the station's IP address:
+
+- **In hotspot mode**, it is always `http://10.42.0.1`.
+- **On Wi-Fi**, you can find it
+  - on a device where the `.local` address works, for example a laptop: `Settings` → `Network` → `Name & address`, line `Via IP address`, or in the address code under `QR codes for connecting`,
+  - in your router's device list under the station's name,
+  - by asking whoever looks after the network. They can also give the station a fixed address so that a bookmark keeps working.
+
+Then open `http://<IP address>`, for example `http://192.168.1.57`.
+
+### The router lists the station, but it doesn't answer
+
+Some routers stop delivering certain network messages to the Pi after a while.
+The station notices this and reconnects by itself within a few minutes; these events appear under `Settings` → `Device` → `Notices`.
+If it stays unreachable for more than 15 minutes, unplug it and plug it back in. This can damage the SD card; only do it if the station can't be reached any other way.
+
+## Devices on a shared Wi-Fi can't reach the station
+
+Many Wi-Fi networks of schools, companies and clubs, guest networks and public hotspots block connections between devices.
+Phones then reach the internet but not each other. The station is connected, but nobody can open it, neither with `.local` nor with the IP address.
+
+- **Best:** Ask whoever looks after the network for a network without this block for the station and the devices that should open it, for example a separate device network.
+- **Otherwise:** Run the station only with its hotspot and don't save the shared network on the station. Everyone connects with the QR codes under `Settings` → `Network` → `QR codes for connecting`: first the Wi-Fi code, then the code with the address.
+
+A saved network can't be removed in the settings yet. If the shared network is already saved, write the image to the card again and skip the Wi-Fi step in the wizard.
 
 ## The station doesn't detect any birds
 
-- The `Overview` shows a notice when bird detection is paused. Tap `Start now` or start it under `Settings` → `Analysis`.
-- Check the microphone under `Settings` → `Device` → `Microphone level test`:
-  - `No microphone found`: Plug the USB microphone in again. On a Pi Zero 2 W, the adapter goes into the `USB` port, not into `PWR IN`.
-  - `No signal`: The microphone delivers no sound. Try another USB port or another microphone.
-    The recording level is also often set to zero. If you set up SSH, you can raise it on the Pi with the command `alsamixer` (the <kbd class="kbd">F4</kbd> key shows the capture controls).
-  - `Level too low`: Move the microphone closer to the birds or to a quieter spot.
-- If you chose a location, the station only keeps birds that occur there in the current season. Check under `Settings` → `General` → `Location` that the place is correct.
-- Be patient: far fewer birds sing at night and around midday than early in the morning.
+- **The top bar shows `Analysis paused`:** Tap `Start now` on the `Overview` or open `Settings` → `Analysis` → `Bird detection` → `Start`.
+- **The top bar shows `BirdNET starting …` for a long time or `BirdNET error`:** Right after an installation, the BirdNET service needs a few minutes on a Pi Zero 2 W. If the error stays, look at `Settings` → `Analysis` → `Error log` and restart the station (`Settings` → `Device` → `Restart & shut down`).
+- **Microphone:** If `Settings` → `Device` → `System status` shows `No microphone`, plug the USB microphone in again or try another USB port. On the Pi Zero 2 W, the adapter goes into the `USB` port, not into `PWR IN`. Then run the `Microphone level test`:
+  - `No signal`: Usually the microphone's capture level is at zero. If you set up SSH, raise it on the Pi with the command `alsamixer` (the <kbd class="kbd">F4</kbd> key shows the capture controls) and save it for the next start with `sudo alsactl store`. Without SSH, try another microphone.
+  - `Level too low`: Move the microphone closer to the birds or raise the capture level as above.
+- **Wrong time:** If the station's clock is wrong, detections land on the wrong day and “today” looks empty. Tap `Set time from this device` under `General` → `Time & date`.
+- **Filters too strict:** If `Species lists` is set to `Only species on the list`, everything else is dropped. A very high `Minimum confidence` (above 90 %) lets little through. A wrong location makes the species filter expect the wrong birds; check the place under `General` → `Location`.
+- **Nothing to hear:** Birds sing most in the early morning and in spring. At night, at midday, in winter and in the rain there is little going on.
+- **Notice “Analysis cannot keep up”:** The Pi is too slow for the settings. Under `Analysis` → `Analysis`, reduce the `Analysis window overlap` or lengthen `Pause afterwards`.
+
+## Many false detections
+
+- Set a location so that the species filter by place and season works (it is switched on by default).
+- Raise the `Minimum confidence`, for example to 80 %.
+- Block species that are detected wrongly again and again: trash button on the detection → `Block …`.
+- For a fixed set of species, set `Species lists` to `Only species on the list`.
+- Leave mammals, insects and amphibians switched off under `Detected animal groups`.
+- Move the microphone away from sources of noise and protect it from wind.
+- Earlier false detections of species that don't occur at the location can be hidden under `Analysis` → `Species filter by place and season` → `Also hide detections of such species stored before`. Nothing is deleted.
+
+## Under-voltage
+
+The notice “Under-voltage since boot: the power supply delivers too little current.” means the power supply is too weak. This can cause crashes and SD card errors.
+Use a stronger power supply and a short, thick cable (see [Required components](../components/)). Phone chargers and long or thin cables are the most common cause.
 
 ## The time is wrong
 
-Without internet, the Pi doesn't know the exact time after a power outage.
+Without internet, the Pi doesn't know the exact time after a power cut.
 Open `Settings` → `General` → `Time & date` and tap `Set time from this device`.
 
 ## Forgotten password
 
-- **Hotspot password:** Connect to the station over Wi-Fi and set a new password under `Settings` → `Network` → `Emergency hotspot`.
-- **Settings password:** There is no way to reset it yet. In an emergency, write the image to the SD card again; all detections and settings are lost.
+- **Hotspot password:** Connect to the station through the Wi-Fi network and set a new password under `Settings` → `Network` → `Emergency hotspot`.
+- **Settings password:** You can switch off the protection through the SD card. This hasn't been checked on real devices yet.
 
-If you get stuck anywhere, you can always set up the station from scratch by writing the image to the SD card again.
+<Steps>
+
+1. Unplug the station (shutting it down in the settings would need the password). Take out the SD card and put it into a computer.
+
+2. Open the drive of the card that the computer shows. On Windows, it is the only visible drive of the card, named `bootfs`.
+
+3. Create an empty file named `smartfinch-reset` there. `smartfinch-reset.txt` also works; Windows often adds the extension without showing it.
+
+4. Put the card back into the Pi and start the station. The protection is now off, the old password is deleted and the file is gone.
+   Set a new password under `Settings` → `Security`.
+
+</Steps>
+
+All other settings stay.
+If nothing changes, the station may lack the part that reads the file. This can happen on stations that were only ever updated through the settings. Update it once with the install command (see [Updating Smartfinch](../updating/#when-you-need-the-install-command)).
+
+Anyone who can take out the SD card can switch off the protection this way. So keep the enclosure locked.
+
+## A detection has no recording
+
+- BirdNET heard a human voice in the same 3 seconds. The station never keeps such recordings.
+- The recording was older than the storage period (14 days by default) or was deleted to free up space.
+- Someone chose `Delete recording only`.
+
+## Wiping a station completely
+
+Before you hand on or dispose of a station, write the SD card again with Raspberry Pi Imager (see [Setting up the SD card](../sd-setup/)).
+This deletes all detections, recordings, settings and saved Wi-Fi passwords.
+
+`Restart initial setup` in the settings only opens the wizard again; it deletes nothing.
+There is no button that deletes everything at once.
+
+## Reporting a problem
+
+If you are stuck, open `Settings` → `Feedback`.
+`Open an issue on GitHub ↗` reports a problem or an idea; you need a GitHub account, and your device needs internet.
+`Copy report` copies a technical report of the station that you paste into the issue. It contains no device names, addresses, Wi-Fi names or exact location.
+Issues are public: don't include names of people or passwords.

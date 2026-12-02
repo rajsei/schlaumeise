@@ -3,8 +3,10 @@ title: Fehlerbehebung
 description: Was du tun kannst, wenn der Hotspot fehlt, die Weboberfläche nicht lädt oder die Station keine Vögel erkennt.
 next: false
 sidebar:
-  order: 8
+  order: 9
 ---
+
+Viele Probleme hinterlassen eine Spur unter `Einstellungen` → `Gerät` → `Meldungen` und unter `Einstellungen` → `Analyse` → `Fehlerprotokoll`.
 
 ## Der Hotspot erscheint nicht
 
@@ -12,28 +14,76 @@ sidebar:
 - Prüfe, ob eine LED am Pi leuchtet oder blinkt. Bleibt alles dunkel, prüfe Netzteil und Kabel.
 - Hast du im Raspberry Pi Imager ein WLAN eingetragen? Dann verbindet sich der Pi mit diesem WLAN und öffnet keinen Hotspot. Öffne die Weboberfläche von einem Gerät im selben WLAN.
 - Ist die Station schon eingerichtet und ein gespeichertes WLAN in Reichweite, ist sie im WLAN statt im Hotspot. Auch dann erreichst du sie über das WLAN.
+- Hast du dem Hotspot im Assistenten einen eigenen Namen gegeben, suche nach diesem Namen. Stationen, die mit frühen Versionen eingerichtet wurden, heißen `Smartfinch-Pi-Hotspot`.
 - Hilft das alles nicht, schreibe das Image noch einmal auf die SD-Karte (siehe [SD-Karte einrichten](../sd-setup/)) und starte den Pi neu.
 
 ## Die Seite lädt nicht
 
-- Prüfe, ob dein Gerät noch mit dem Hotspot oder mit demselben WLAN wie die Station verbunden ist.
+- Prüfe, ob dein Gerät noch mit dem Hotspot oder mit demselben WLAN wie die Station verbunden ist, nicht mit einem Gäste-WLAN oder mobilen Daten.
   Manche Handys trennen ein WLAN ohne Internet nach kurzer Zeit wieder.
-- Achte auf die Adresse: Sie beginnt mit `http://` (nicht `https://`) und endet mit `:8080`.
-- Funktioniert `http://<gerätename>.local:8080` nicht, nimm die IP-Adresse: im Hotspot `http://10.42.0.1:8080`, im WLAN die Adresse, die du in den Einstellungen unter `Netzwerk` → `Name & Adresse` oder in deinem Router findest.
-  Ältere Android-Handys kennen Adressen mit `.local` nicht.
+- Achte auf die Adresse: Sie beginnt mit `http://`, nicht mit `https://`. Ältere Adressen mit `:8080` am Ende funktionieren weiterhin.
 - Schalte die mobilen Daten am Handy kurz aus. Manche Handys schicken Anfragen sonst ins Mobilfunknetz statt zur Station.
 - Hast du den Gerätenamen geändert, gilt die alte `.local`-Adresse nicht mehr. Lesezeichen musst du dann anpassen.
 
+### Wenn die Adresse mit `.local` nicht funktioniert
+
+Adressen wie `http://vogelstation-garten.local` funktionieren nur, wenn Gerät und Netzwerk mitspielen:
+
+- **Das Gerät muss sie kennen.** Windows 10 und neuer, macOS, iOS und die meisten Linux-Systeme können das. **Android** kann es erst ab Version 12 oder 13, je nach Hersteller.
+- **Das Netzwerk muss sie durchlassen.** Viele Gäste- und Firmen-WLANs und manche Router und Mesh-Systeme filtern sie heraus.
+
+Nimm dann die IP-Adresse der Station:
+
+- **Im Hotspot** lautet sie immer `http://10.42.0.1`.
+- **Im WLAN** findest du sie
+  - auf einem Gerät, auf dem die `.local`-Adresse funktioniert, zum Beispiel einem Laptop: `Einstellungen` → `Netzwerk` → `Name & Adresse`, Zeile `Über IP-Adresse`, oder im Adress-Code unter `QR-Codes zum Verbinden`,
+  - in der Geräteliste deines Routers unter dem Namen der Station,
+  - bei der Person, die das Netzwerk betreut. Sie kann der Station auch eine feste Adresse geben, damit ein Lesezeichen weiter funktioniert.
+
+Öffne dann `http://<IP-Adresse>`, zum Beispiel `http://192.168.1.57`.
+
+### Der Router zeigt die Station an, aber sie antwortet nicht
+
+Manche Router stellen dem Pi nach einiger Zeit bestimmte Netzwerknachrichten nicht mehr zu.
+Die Station bemerkt das und verbindet sich innerhalb weniger Minuten von selbst neu; diese Ereignisse stehen unter `Einstellungen` → `Gerät` → `Meldungen`.
+Bleibt sie länger als 15 Minuten unerreichbar, ziehe den Stecker und stecke ihn wieder ein. Das kann die SD-Karte beschädigen; tu es nur, wenn die Station anders nicht erreichbar ist.
+
+## Geräte im gemeinsamen WLAN erreichen die Station nicht
+
+Viele WLANs von Schulen, Firmen und Vereinen, Gäste-WLANs und öffentliche Hotspots blockieren Verbindungen zwischen Geräten.
+Handys kommen dann ins Internet, aber nicht zueinander. Die Station ist verbunden, doch niemand kann sie öffnen, weder mit `.local` noch mit der IP-Adresse.
+
+- **Am besten:** Bitte die Person, die das Netzwerk betreut, um ein WLAN ohne diese Sperre für die Station und die Geräte, die sie öffnen sollen, zum Beispiel ein eigenes Geräte-WLAN.
+- **Sonst:** Betreibe die Station nur mit ihrem Hotspot und speichere das gemeinsame WLAN nicht auf der Station. Alle verbinden sich über die QR-Codes unter `Einstellungen` → `Netzwerk` → `QR-Codes zum Verbinden`: erst den WLAN-Code, dann den Code mit der Adresse.
+
+Ein gespeichertes WLAN lässt sich in den Einstellungen bisher nicht entfernen. Ist das gemeinsame WLAN schon gespeichert, schreibe das Image neu auf die Karte und überspringe im Assistenten den Schritt WLAN.
+
 ## Die Station erkennt keine Vögel
 
-- Auf der `Übersicht` steht ein Hinweis, wenn die Vogelerkennung pausiert ist. Tippe dann auf `Jetzt starten` oder starte sie unter `Einstellungen` → `Analyse`.
-- Prüfe das Mikrofon unter `Einstellungen` → `Gerät` → `Mikrofon-Pegeltest`:
-  - `Kein Mikrofon gefunden`: Stecke das USB-Mikrofon neu ein. Beim Pi Zero 2 W gehört der Adapter in die Buchse `USB`, nicht in `PWR IN`.
-  - `Kein Signal`: Das Mikrofon liefert keinen Ton. Probiere einen anderen USB-Anschluss oder ein anderes Mikrofon.
-    Oft steht auch der Aufnahmepegel auf null. Hast du SSH eingerichtet, kannst du ihn auf dem Pi mit dem Befehl `alsamixer` anheben (Taste <kbd class="kbd">F4</kbd> zeigt die Aufnahme-Regler).
-  - `Pegel zu niedrig`: Stelle das Mikrofon näher an die Vögel oder an einen ruhigeren Platz.
-- Hast du einen Standort gewählt, speichert die Station nur Vögel, die dort zu dieser Jahreszeit vorkommen. Prüfe unter `Einstellungen` → `Allgemein` → `Standort`, ob der Ort stimmt.
-- Hab etwas Geduld: Nachts und mittags singen deutlich weniger Vögel als früh am Morgen.
+- **Oben steht `Analyse pausiert`:** Tippe auf der `Übersicht` auf `Jetzt starten` oder öffne `Einstellungen` → `Analyse` → `Vogelerkennung` → `Starten`.
+- **Oben steht lange `BirdNET startet …` oder `BirdNET Fehler`:** Direkt nach der Installation braucht der BirdNET-Dienst auf einem Pi Zero 2 W einige Minuten. Bleibt der Fehler, schau unter `Einstellungen` → `Analyse` → `Fehlerprotokoll` nach und starte die Station neu (`Einstellungen` → `Gerät` → `Neustart & Ausschalten`).
+- **Mikrofon:** Steht unter `Einstellungen` → `Gerät` → `Systemstatus` beim Mikrofon `Kein Mikrofon`, stecke das USB-Mikrofon neu ein oder probiere einen anderen USB-Anschluss. Beim Pi Zero 2 W gehört der Adapter in die Buchse `USB`, nicht in `PWR IN`. Starte danach den `Mikrofon-Pegeltest`:
+  - `Kein Signal`: Meist steht der Aufnahmepegel des Mikrofons auf null. Hast du SSH eingerichtet, hebst du ihn auf dem Pi mit dem Befehl `alsamixer` an (Taste <kbd class="kbd">F4</kbd> zeigt die Aufnahme-Regler) und speicherst ihn mit `sudo alsactl store` für den nächsten Start. Ohne SSH probiere ein anderes Mikrofon.
+  - `Pegel zu niedrig`: Stelle das Mikrofon näher an die Vögel oder hebe den Aufnahmepegel wie oben an.
+- **Falsche Uhrzeit:** Geht die Uhr der Station falsch, landen Erkennungen am falschen Tag und „heute“ sieht leer aus. Tippe unter `Allgemein` → `Zeit & Datum` auf `Zeit von diesem Gerät übernehmen`.
+- **Zu strenge Filter:** Steht `Artenlisten` auf `Nur Arten von der Artenliste`, wird alles andere verworfen. Eine sehr hohe `Mindest-Sicherheit` (über 90 %) lässt wenig durch. Ein falscher Standort lässt den Artenfilter die falschen Vögel erwarten; prüfe den Ort unter `Allgemein` → `Standort`.
+- **Nichts zu hören:** Vögel singen am meisten früh morgens und im Frühling. Nachts, mittags, im Winter und bei Regen ist wenig los.
+- **Meldung „Die Analyse kommt nicht hinterher“:** Der Pi ist für die Einstellungen zu langsam. Verringere unter `Analyse` → `Analyse` die `Überlappung der Analysefenster` oder verlängere die `Pause danach`.
+
+## Viele Fehlerkennungen
+
+- Lege einen Standort fest, damit der Artenfilter nach Ort und Jahreszeit arbeitet (er ist voreingestellt eingeschaltet).
+- Erhöhe die `Mindest-Sicherheit`, zum Beispiel auf 80 %.
+- Sperre Arten, die immer wieder falsch erkannt werden: Mülleimer bei der Erkennung → `… sperren`.
+- Für eine feste Auswahl von Arten stelle die `Artenlisten` auf `Nur Arten von der Artenliste`.
+- Lass Säugetiere, Insekten und Amphibien unter `Erkannte Tiergruppen` ausgeschaltet.
+- Stelle das Mikrofon weg von Lärmquellen und schütze es vor Wind.
+- Frühere Fehlerkennungen von Arten, die am Standort nicht vorkommen, kannst du unter `Analyse` → `Artenfilter nach Ort und Jahreszeit` → `Auch bereits gespeicherte Erkennungen solcher Arten ausblenden` verbergen. Gelöscht wird dabei nichts.
+
+## Unterspannung
+
+Die Meldung „Unterspannung seit dem Start: Das Netzteil liefert zu wenig Strom.“ bedeutet, dass das Netzteil zu schwach ist. Das kann Abstürze und Fehler auf der SD-Karte verursachen.
+Nimm ein stärkeres Netzteil und ein kurzes, dickes Kabel (siehe [Benötigte Materialien](../components/)). Handy-Ladegeräte und lange oder dünne Kabel sind die häufigste Ursache.
 
 ## Die Uhrzeit stimmt nicht
 
@@ -43,6 +93,43 @@ Ohne Internet kennt der Pi nach einem Stromausfall die genaue Zeit nicht.
 ## Passwort vergessen
 
 - **Hotspot-Passwort:** Verbinde dich über das WLAN mit der Station und lege unter `Einstellungen` → `Netzwerk` → `Notfall-Hotspot` ein neues Passwort fest.
-- **Passwort für die Einstellungen:** Eine Funktion zum Zurücksetzen gibt es noch nicht. Im Notfall schreibst du das Image neu auf die SD-Karte; dabei gehen alle Erkennungen und Einstellungen verloren.
+- **Passwort für die Einstellungen:** Den Schutz kannst du über die SD-Karte abschalten. Das wurde auf echten Geräten noch nicht geprüft.
 
-Kommst du an keiner Stelle mehr weiter, kannst du die Station jederzeit neu einrichten, indem du das Image erneut auf die SD-Karte schreibst.
+<Steps>
+
+1. Ziehe den Stecker der Station (zum Ausschalten über die Einstellungen bräuchtest du das Passwort). Nimm die SD-Karte heraus und stecke sie in einen Computer.
+
+2. Öffne das Laufwerk der Karte, das der Computer anzeigt. Unter Windows ist es das einzige sichtbare Laufwerk der Karte, es heißt `bootfs`.
+
+3. Lege dort eine leere Datei mit dem Namen `smartfinch-reset` an. `smartfinch-reset.txt` funktioniert auch; Windows hängt die Endung oft an, ohne sie anzuzeigen.
+
+4. Stecke die Karte wieder in den Pi und starte die Station. Der Schutz ist jetzt aus, das alte Passwort ist gelöscht und die Datei ist verschwunden.
+   Lege unter `Einstellungen` → `Sicherheit` ein neues Passwort fest.
+
+</Steps>
+
+Alle anderen Einstellungen bleiben erhalten.
+Ändert sich nichts, fehlt der Station vielleicht der Teil, der die Datei liest. Das kann bei Stationen passieren, die bisher nur über die Einstellungen aktualisiert wurden. Aktualisiere sie dann einmal mit dem Installationsbefehl (siehe [Smartfinch aktualisieren](../updating/#wann-du-den-installationsbefehl-brauchst)).
+
+Jede Person, die die SD-Karte herausnehmen kann, kann den Schutz so abschalten. Halte das Gehäuse deshalb verschlossen.
+
+## Eine Erkennung hat keine Aufnahme
+
+- BirdNET hat in denselben 3 Sekunden eine menschliche Stimme gehört. Solche Aufnahmen behält die Station nie.
+- Die Aufnahme war älter als die Aufbewahrungszeit (voreingestellt 14 Tage) oder wurde gelöscht, um Platz zu schaffen.
+- Jemand hat `Nur Aufnahme löschen` gewählt.
+
+## Station komplett löschen
+
+Bevor du eine Station weitergibst oder entsorgst, schreibe die SD-Karte mit dem Raspberry Pi Imager neu (siehe [SD-Karte einrichten](../sd-setup/)).
+Dabei werden alle Erkennungen, Aufnahmen, Einstellungen und gespeicherten WLAN-Passwörter gelöscht.
+
+`Ersteinrichtung erneut starten` in den Einstellungen öffnet nur den Assistenten wieder; gelöscht wird dabei nichts.
+Einen Knopf, der alles auf einmal löscht, gibt es nicht.
+
+## Problem melden
+
+Kommst du nicht weiter, öffne `Einstellungen` → `Feedback`.
+Mit `Issue auf GitHub öffnen ↗` meldest du ein Problem oder eine Idee; dafür brauchst du ein GitHub-Konto, und dein Gerät braucht Internet.
+Mit `Bericht kopieren` kopierst du einen technischen Bericht der Station, den du in das Issue einfügst. Er enthält keine Gerätenamen, Adressen, WLAN-Namen und keinen genauen Standort.
+Issues sind öffentlich: Schreib keine Namen von Personen und keine Passwörter hinein.

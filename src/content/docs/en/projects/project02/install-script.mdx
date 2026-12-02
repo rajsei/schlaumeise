@@ -12,64 +12,69 @@ If you have already written the Smartfinch image to the SD card, skip this page 
 
 ## Requirements
 
-- A Raspberry Pi Zero 2 W, 3, 4 or 5 running **Raspberry Pi OS Bookworm or newer**, 32 or 64 bit. The Lite version without a desktop is enough.
+- A Raspberry Pi Zero 2 W, 3, 4 or 5 with Raspberry Pi OS. The Lite version without a desktop is enough.
+  - **Recommended: 64-bit, Bookworm or newer.** The SD image uses this version too.
+  - **32-bit only with Bookworm** (called “Legacy” in the Imager). On the current 32-bit version (Trixie), BirdNET can't be installed. The command stops right at the start with the message `32-bit Raspberry Pi OS with Python 3.13 … is not supported` and changes nothing. Write the 64-bit version to the card instead.
 - **SSH access** to the Pi and an **internet connection** during the installation.
 
-The guide [Setting up the SD card](../../project01/sd-setup/) in the project “The Listening Birdhouse” shows how to put Raspberry Pi OS with Wi-Fi and SSH on the SD card.
-For Smartfinch there are two differences:
+How to put Raspberry Pi OS with Wi-Fi and SSH on the SD card is shown in [Setting up the SD card](../../project01/sd-setup/) in the project “The Listening Birdhouse”.
+There are two differences for Smartfinch:
 
 - As the operating system, choose `Raspberry Pi OS (other)` and then `Raspberry Pi OS Lite (64-bit)`. You don't need the Legacy version.
-- As the hostname, choose for example `smartfinch-pi`. This is the name you will use to reach the station in your network.
+- Choose a hostname such as `smartfinch-pi`. This is the name you will use to reach the station in your network later.
 
-## Install Smartfinch
+## Installing Smartfinch
 
 <Steps>
 
-1. Put the SD card into the Raspberry Pi, connect the USB microphone and plug in the power supply.
+1. Put the SD card into the Raspberry Pi, connect the USB microphone and plug in the power.
    Wait a few minutes until it has started.
 
 2. Open the console on your computer.
 
    <LinkCard
-     title="More information about the console"
+     title="More about the console"
      href="../../../glossary/console/"
-     description="Instructions for opening and operating the console."
+     description="How to open and use the console."
    />
 
-3. Connect to the Pi via SSH. Replace `user` with the username and `smartfinch-pi` with the hostname you set in Raspberry Pi Imager.
+3. Connect to the Pi via SSH. Replace `user` with the user name and `smartfinch-pi` with the hostname you set in Raspberry Pi Imager.
 
    ```sh
    ssh user@smartfinch-pi.local
    ```
 
    Confirm the first connection with `yes` and enter your password. The input stays invisible.
-   If the connection fails, see the troubleshooting tips in the guide [Setting up the Raspberry Pi](../../project01/pi-setup/) of the Listening Birdhouse.
+   If the connection doesn't work, the troubleshooting tips in [Setting up the Raspberry Pi](../../project01/pi-setup/) of the Listening Birdhouse will help.
 
-4. Start the installation with this command:
+4. Start the installation. As soon as there is a stable release, the command is:
 
    ```sh
-   curl -fsSL https://github.com/rajsei/smartfinch-pi/releases/latest/download/install.sh | sudo sh
+   curl -fsSL https://github.com/birdnet-team/smartfinch-pi/releases/latest/download/install.sh | sudo sh
    ```
 
-   The command downloads the latest version of Smartfinch and the BirdNET model, verifies the files and sets up both services.
-   This takes a few minutes, longer on a Raspberry Pi Zero 2 W. Keep the console open until the installation has finished.
+   As long as there are only pre-releases, this command finds nothing.
+   Use the command from the notes of the newest pre-release on the [releases page](https://github.com/birdnet-team/smartfinch-pi/releases) instead. It contains the version number, for example:
 
-5. At the end, the console shows the station's address, for example `http://smartfinch-pi.local:8080`.
+   ```sh
+   curl -fsSL https://github.com/birdnet-team/smartfinch-pi/releases/download/v0.1.0-rc4/install.sh | sudo sh
+   ```
+
+   The command installs missing system packages, the Smartfinch program and the BirdNET service with its model.
+   Every downloaded file is checked; if one doesn't match, the installation stops.
+   This takes a few minutes, considerably longer on the Raspberry Pi Zero 2 W. Keep the console open until the installation is finished.
+
+5. At the end, the console shows the station's address, for example `http://smartfinch-pi.local`.
    Open this address in the browser of a device on the same Wi-Fi network as the Pi.
    The setup wizard appears. Continue with the [initial setup](../first-setup/#the-setup-wizard).
 
 </Steps>
 
-The install command does not work on the Raspberry Pi 1, Pi Zero and Pi Zero W and stops there with a message.
+The install command doesn't work on the Raspberry Pi 1, Pi Zero and Pi Zero W and stops there with a message.
+
+After the installation, the Pi opens its own hotspot `Smartfinch-…` whenever no saved Wi-Fi is in range. This is intended: it keeps the station reachable.
 
 ## Updating Smartfinch
 
-To update Smartfinch, connect to the Pi via SSH and run the same command again:
-
-```sh
-curl -fsSL https://github.com/rajsei/smartfinch-pi/releases/latest/download/install.sh | sudo sh
-```
-
-The program and the BirdNET model are replaced.
-Settings, detections and recordings are kept.
-This also works for stations set up with the SD image, as long as you created a user and enabled SSH in Raspberry Pi Imager.
+You update Smartfinch later with the same command. Settings, detections and recordings are kept.
+When you need the command and when an update through the settings is enough is explained in [Updating Smartfinch](../updating/).
